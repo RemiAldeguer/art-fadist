@@ -2,6 +2,12 @@
 
 Reconstruction du site de Rémi Aldeguer, en conservant le logo, la couleur verte, les œuvres et le contenu anglais du site actuel.
 
+## Direction visuelle
+
+Amélioration du 5 décembre 2026 à partir de la version restaurée : le vert, le logo, les polices et les œuvres sont conservés. Les photographies occupent davantage d’espace, sans cadre ajouté. Les contrôles, espacements et états actifs partagent la même présentation sur l’accueil, le catalogue et les fiches. Les liens et le texte principal restent lisibles sur mobile ; les animations ne masquent aucun contenu.
+
+Référence utilisée : [No AI Design Slop de MengTo](https://github.com/MengTo/Skills/blob/main/agent-skills/ui/no-ai-design-slop/SKILL.md), appliquée comme filtre de cohérence et de lisibilité, sans ajouter de dépendance.
+
 ## Lancer et modifier
 
 Node.js 20 ou plus récent, sans dépendance externe.
@@ -23,7 +29,7 @@ Ouvrir `http://127.0.0.1:4173/`. Le dossier `dist/` peut être hébergé comme u
 
 ## Contenus repris
 
-Catalogue importé le **7 octobre 2026** depuis l’API publique du site : 24 œuvres, dont 4 tirages à 60 €. Les prix et stocks sont un instantané. Les liens « View in the shop » ouvrent la fiche WooCommerce actuelle pour vérifier le stock et acheter. Aucun compte client, commande ou donnée privée n’a été importé.
+Catalogue importé le **7 octobre 2026** depuis l’API publique du site : 24 œuvres, dont 4 tirages. Les données historiques de prix et de stock restent dans le fichier source ; les prix, offres d’achat et liens WooCommerce ne sont plus affichés. Les visiteurs contactent directement l’artiste à propos d’une œuvre. Aucun compte client, commande ou donnée privée n’a été importé.
 
 Les textes de remplissage des anciennes fiches ont été retirés ; la description incohérente de Beating dots a été omise. Les dimensions de neuf toiles proviennent des fichiers de l’artiste ou d’une description publique vérifiée. Les tirages indiquent uniquement la dimension du cadre vérifiée (30 × 40 cm).
 
@@ -33,7 +39,7 @@ Les formulaires ouvrent un brouillon dans l’application e-mail du visiteur : i
 
 La version de consultation est hébergée via Sites avec un accès privé. Le manifeste `.openai/hosting.json` identifie cette version. Le domaine `art-fadist.com` et le WordPress existant ne sont pas remplacés par ce dépôt.
 
-Avant de basculer le domaine, il faut choisir et connecter la solution de paiement/formulaires, conserver la boutique WooCommerce sur une adresse dédiée ou migrer son catalogue et ses commandes, puis mettre à jour les liens d’achat. Les comptes et le panier actuels restent disponibles sur WordPress. Une migration du domaine sans ce raccordement casserait ces fonctions.
+Le choix retenu est une galerie avec prise de contact uniquement. Les liens panier, compte et paiement ont été retirés. Les fiches publient des métadonnées VisualArtwork sans offre commerciale et ouvrent une demande par e-mail avec le nom de l’œuvre. Le raccordement du domaine au nouveau site ne nécessite donc pas de conserver WooCommerce dans le parcours public. Les tests vérifient qu’aucun lien de navigation ne renvoie vers l’ancienne boutique.
 
 Les anciens chemins produits et catégories sont conservés. Les anciens chemins About, Blog et Custom Portrait redirigent vers leurs équivalents. Le sitemap et les URL canoniques sont préparés pour `art-fadist.com` ; ils devront être adaptés si l’adresse finale change.
 

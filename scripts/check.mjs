@@ -18,6 +18,9 @@ for(const file of files.filter(f=>f.endsWith('.html'))) {
   const html=await readFile(file,'utf8');
   assert(!/lorem ipsum|Mauris blandit|Quisque volutpat/i.test(html),`Placeholder text in ${file}`);
   assert(html.includes('<title>'),`Missing title ${file}`);
+  for (const [,href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+    assert(!href.startsWith('https://art-fadist.com'), `Gallery links back to the former shop in ${file}: ${href}`);
+  }
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,`Duplicate IDs ${file}`);
   for(const match of html.matchAll(/\b(?:href|src)="([^"#]+)"/g)) {
@@ -37,5 +40,14 @@ for(const p of catalogue.products) {
   assert.equal(new URL(p.shopUrl).origin,'https://art-fadist.com');
   const html=await readFile(`dist/produit/${p.slug}/index.html`,'utf8');
   if(!p.inStock) assert(!html.includes('buy-button'),`Sold-out work has purchase button ${p.slug}`);
+  const enquiry=html.match(/class="button enquiry-button" href="([^"]+)"/);
+  assert(enquiry, `Missing artwork enquiry for ${p.slug}`);
+  const email=new URL(enquiry[1]);
+  assert.equal(email.protocol,'mailto:');
+  assert.equal(email.pathname,'contact.thefadist@gmail.com');
+  assert.equal(email.searchParams.get('subject'),`Question about ${p.name}`);
+  const artwork=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(artwork['@type'],'VisualArtwork');
+  assert(!('offers' in artwork),`Gallery still publishes purchase offers for ${p.slug}`);
 }
 console.log(`Validated ${files.filter(f=>f.endsWith('.html')).length} pages, ${links} local links, all 24 product records and sold-out states.`);
