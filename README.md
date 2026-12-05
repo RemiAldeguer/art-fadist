@@ -37,7 +37,7 @@ Les formulaires ouvrent un brouillon dans l’application e-mail du visiteur : i
 
 ## Mise en ligne et passage sur art-fadist.com
 
-La version de consultation est hébergée via Sites avec un accès privé. Le manifeste `.openai/hosting.json` identifie cette version. Le domaine `art-fadist.com` et le WordPress existant ne sont pas remplacés par ce dépôt.
+La galerie est hébergée via Sites avec un accès public, sans connexion requise. Le manifeste `.openai/hosting.json` identifie cette version. Les domaines `art-fadist.com` et `www.art-fadist.com` sont préparés côté hébergement ; leur raccordement DNS chez OVH reste à appliquer. L’ancien WordPress reste sur son hébergement tant que les enregistrements DNS ne sont pas modifiés.
 
 Le choix retenu est une galerie avec prise de contact uniquement. Les liens panier, compte et paiement ont été retirés. Les fiches publient des métadonnées VisualArtwork sans offre commerciale et ouvrent une demande par e-mail avec le nom de l’œuvre. Le raccordement du domaine au nouveau site ne nécessite donc pas de conserver WooCommerce dans le parcours public. Les tests vérifient qu’aucun lien de navigation ne renvoie vers l’ancienne boutique.
 
