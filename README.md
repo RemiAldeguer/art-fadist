@@ -4,9 +4,15 @@ Reconstruction du site de Rémi Aldeguer, en conservant le logo, la couleur vert
 
 ## Direction visuelle
 
-Refonte psychédélique du 9 décembre 2026. La palette vient des toiles : fond noir, cobalt, turquoise, cyan, un accent cramoisi et le blanc os des contours. Un shader WebGL (`src/site.js`) peint en fond des aplats de couleur séparés par d’épais traits noirs, comme les créatures de Rémi, et réagit au pointeur. Typographies : Syne (titres), Instrument Serif italique (accents irisés), DM Sans (texte).
+Direction du 9 décembre 2026, tirée du travail de Rémi et de l’esprit dessin animé cosmique de la série *The Midnight Gospel* (sans en reprendre d’éléments).
 
-L’accueil enchaîne un hero avec un œil qui suit le curseur, deux bandeaux défilants avec les titres des œuvres, un manifeste, une sélection d’œuvres en cartes holographiques inclinables, un kaléidoscope animé à partir de *Mind maze*, l’éventail des tirages encadrés et la présentation de l’artiste.
+- **Fond** : le noir des toiles. **Couleurs** : les bleus, le turquoise et les verts mousse des créatures, le rose vif de *Giraffe X Psylocibin*, l’ocre et le violet des pièces numériques, le blanc os des dessins au trait.
+- **Contours** : tout est cerné d’un trait d’encre épais avec une ombre décalée en aplat, comme un vitrail ou un autocollant.
+- **Fond animé** (`src/site.js`) : un shader WebGL dessine des éclats de vitrail aux couleurs des toiles, séparés par des plombs noirs qui « bouillonnent » comme un dessin animé fait main, avec des étoiles dans les éclats sombres. Il suit le pointeur.
+- **Lettrage** : Syne pour les titres, DM Sans pour le texte, et une gothique (Grenze Gotisch) pour les mots d’accent, en écho à l’affiche « Fadist in Wonderland ». Aucun italique, aucun tiret long dans les textes.
+- **Motifs** : des yeux en amande à l’iris vert qui suivent le curseur, une spirale, des rangées de points, un cœur rouge et des étoiles, repris des toiles et des dessins.
+
+L’accueil enchaîne le hero, deux bandeaux défilants avec les titres des œuvres, le manifeste entouré d’yeux, une sélection d’œuvres en cartes inclinables, un kaléidoscope animé à partir de *Mind maze*, l’éventail des tirages encadrés et la présentation de l’artiste.
 
 Les œuvres ne sont jamais recadrées. Les apparitions au défilement utilisent `animation-timeline: view()` et ne masquent aucun contenu sur les navigateurs qui ne la gèrent pas. Avec `prefers-reduced-motion`, le shader rend une seule image et les animations sont coupées. Sans WebGL, un dégradé CSS prend le relais.
 

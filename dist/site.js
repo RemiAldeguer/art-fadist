@@ -33,7 +33,7 @@ if (form) {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
-    const subject = form.dataset.emailForm === 'portrait' ? 'Custom portrait request — Art Fadist' : 'Hello Art Fadist';
+    const subject = form.dataset.emailForm === 'portrait' ? 'Custom portrait request for Art Fadist' : 'Hello Art Fadist';
     const lines = [
       `Name: ${data.get('name')}`,
       `Email: ${data.get('email')}`,
@@ -46,10 +46,9 @@ if (form) {
   });
 }
 
-/* Pointer: aura, tilting cards, the watching eye */
+/* Pointer: aura, tilting cards, the watching eyes */
 const aura = document.querySelector('.cursor-aura');
-const pupil = document.querySelector('.eye-pupil');
-const eye = document.querySelector('.eye');
+const eyes = [...document.querySelectorAll('.eye')].map(eye => ({ eye, pupil: eye.querySelector('.eye-pupil') }));
 window.addEventListener('pointermove', event => {
   pointer.tx = event.clientX / window.innerWidth;
   pointer.ty = 1 - event.clientY / window.innerHeight;
@@ -57,8 +56,9 @@ window.addEventListener('pointermove', event => {
     aura.classList.add('is-on');
     aura.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
   }
-  if (pupil && eye) {
+  for (const { eye, pupil } of eyes) {
     const box = eye.getBoundingClientRect();
+    if (box.bottom < -200 || box.top > window.innerHeight + 200) continue;
     const dx = event.clientX - (box.left + box.width / 2);
     const dy = event.clientY - (box.top + box.height / 2);
     const angle = Math.atan2(dy, dx);
@@ -88,7 +88,8 @@ if (finePointer && !reduceMotion) {
   }
 }
 
-/* Living background: colour fields held by black contour lines, like the paintings */
+/* Living background: stained-glass shards in the colours of the paintings, on their black
+   ground, held by thick ink lines that boil like hand-drawn animation. Stars fill the dark. */
 const canvas = document.querySelector('.psy-canvas');
 const gl = canvas?.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
 if (canvas && gl) {
@@ -99,32 +100,69 @@ float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
 float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}
-vec3 palette(float x){
-  vec3 c0=vec3(.07,.11,.42);vec3 c1=vec3(.08,.74,.58);vec3 c2=vec3(.36,.82,.95);
-  vec3 c3=vec3(.04,.36,.62);vec3 c4=vec3(.86,.13,.33);vec3 c5=vec3(.36,.32,.92);
-  x=fract(x)*6.;
-  if(x<1.)return c0;if(x<2.)return c1;if(x<3.)return c3;if(x<4.)return c2;if(x<5.)return c5;return x<5.5?c4:c1;}
+const vec3 INK=vec3(.02,.022,.032);
+vec2 hash2(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}
+// x: distance to the nearest cell edge, y and z: two random numbers for the cell
+vec3 shards(vec2 x,float t){
+  vec2 n=floor(x),f=fract(x);vec2 mg,mr;float md=8.;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+    vec2 g=vec2(float(i),float(j));
+    vec2 o=.5+.42*sin(t+6.2831*hash2(n+g));
+    vec2 r=g+o-f;float d=dot(r,r);
+    if(d<md){md=d;mr=r;mg=g;}
+  }
+  md=8.;
+  for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){
+    vec2 g=mg+vec2(float(i),float(j));
+    vec2 o=.5+.42*sin(t+6.2831*hash2(n+g));
+    vec2 r=g+o-f;
+    if(dot(mr-r,mr-r)>.00001)md=min(md,dot(.5*(mr+r),normalize(r-mr)));
+  }
+  return vec3(md,hash(n+mg),hash(n+mg+17.3));
+}
+vec3 palette(float id){
+  if(id<.36)return INK;
+  if(id<.52)return vec3(.16,.44,.68);
+  if(id<.62)return vec3(.35,.65,.85);
+  if(id<.72)return vec3(.2,.62,.56);
+  if(id<.82)return vec3(.55,.62,.26);
+  if(id<.89)return vec3(.75,.86,.45);
+  if(id<.94)return vec3(1.,.25,.5);
+  if(id<.975)return vec3(.92,.74,.38);
+  return vec3(.5,.3,.75);}
 void main(){
   vec2 uv=gl_FragCoord.xy/u_res;
   vec2 p=(gl_FragCoord.xy-.5*u_res)/min(u_res.x,u_res.y);
-  p+=(u_mouse-.5)*.35;
-  float t=u_time*.045;
-  vec2 q=vec2(fbm(p*1.4+t),fbm(p*1.4+vec2(5.2,1.3)-t));
-  vec2 r=vec2(fbm(p*1.4+3.5*q+vec2(1.7,9.2)+t*1.3),fbm(p*1.4+3.5*q+vec2(8.3,2.8)-t));
-  float f=fbm(p*1.4+3.*r);
-  float v=f*7.+r.x*1.5+t*2.;
-  float band=floor(v);
-  vec3 col=palette(band*.381+floor(r.y*3.)*.17);
-  col*=.72+.55*smoothstep(.2,.8,q.y);
-  float d=abs(fract(v)-.5);
-  float outline=smoothstep(.36,.43,d);
-  vec2 g=fract(p*16.+vec2(0.,t*3.))-.5;
-  float dots=(1.-smoothstep(.14,.18,length(g)))*step(.72,fract(band*.618));
-  col=mix(col,vec3(.96,.93,.86),dots*.9);
-  col=mix(col,vec3(.015,.02,.03),outline);
-  float vig=smoothstep(1.25,.2,length(uv-.5)*1.4);
-  col*=mix(.35,1.,vig);
-  col*=mix(1.,.2,u_dim);
+  p+=(u_mouse-.5)*.4;
+  float t=u_time*.05;
+  // hand-drawn boil: the lines are redrawn 8 times a second
+  float tb=floor(u_time*8.);
+  p+=(vec2(noise(p*11.+tb*13.1),noise(p*11.+7.3+tb*17.7))-.5)*.01;
+  // bend the glass so the shards flow like hair and ribbons
+  vec2 w=p*3.3+1.9*vec2(fbm(p*1.1+t),fbm(p*1.1+vec2(5.2,1.3)-t));
+  w+=.5*vec2(sin(p.y*3.+t*4.),cos(p.x*3.-t*3.));
+  vec3 c=shards(w,u_time*.22);
+  vec3 col=palette(c.y);
+  float dark=step(c.y,.36);
+  // brush texture and a flat shadow on one side of each shard
+  col*=.9+.3*fbm(w*3.5+c.z*9.);
+  col*=mix(1.,.72,step(.55,fract(c.z*7.+w.x*.35+w.y*.2))*(1.-dark));
+  // inner strokes, like the hair lines in the portraits
+  float inner=smoothstep(.022,.0,abs(c.x-.17))*step(.5,c.z)*(1.-dark);
+  col=mix(col,INK,inner*.9);
+  // rows of dots on a few shards
+  vec2 g=fract(w*5.)-.5;
+  col=mix(col,INK,(1.-smoothstep(.17,.22,length(g)))*step(.86,c.z)*(1.-dark));
+  // stars in the dark shards
+  vec2 sc=p*24.;float sh=hash(floor(sc));
+  float tw=.5+.5*sin(u_time*2.5+sh*40.);
+  float star=(1.-smoothstep(.03,.09+.08*tw,length(fract(sc)-.5)))*step(.9,sh);
+  col=mix(col,vec3(.95,.93,.86),star*dark);
+  // thick ink lead between shards
+  col=mix(INK,col,smoothstep(.05,.075,c.x));
+  float vig=smoothstep(1.3,.25,length(uv-.5)*1.4);
+  col=mix(INK,col,mix(.4,1.,vig));
+  col=mix(col,INK*1.3,u_dim);
   gl_FragColor=vec4(col,1.);
 }`;
   const compile = (type, source) => {
@@ -165,7 +203,7 @@ void main(){
       pointer.x += (pointer.tx - pointer.x) * 0.04;
       pointer.y += (pointer.ty - pointer.y) * 0.04;
       const scrolled = Math.min(1, window.scrollY / (window.innerHeight * 0.85));
-      const dim = isHome ? 0.15 + scrolled * 0.65 : 0.74;
+      const dim = isHome ? 0.12 + scrolled * 0.6 : 0.72;
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.uniform2f(uMouse, pointer.x, pointer.y);
