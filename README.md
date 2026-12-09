@@ -4,9 +4,11 @@ Reconstruction du site de Rémi Aldeguer, en conservant le logo, la couleur vert
 
 ## Direction visuelle
 
-Amélioration du 5 décembre 2026 à partir de la version restaurée : le vert, le logo, les polices et les œuvres sont conservés. Les photographies occupent davantage d’espace, sans cadre ajouté. Les contrôles, espacements et états actifs partagent la même présentation sur l’accueil, le catalogue et les fiches. Les liens et le texte principal restent lisibles sur mobile ; les animations ne masquent aucun contenu.
+Refonte psychédélique du 9 décembre 2026. La palette vient des toiles : fond noir, cobalt, turquoise, cyan, un accent cramoisi et le blanc os des contours. Un shader WebGL (`src/site.js`) peint en fond des aplats de couleur séparés par d’épais traits noirs, comme les créatures de Rémi, et réagit au pointeur. Typographies : Syne (titres), Instrument Serif italique (accents irisés), DM Sans (texte).
 
-Référence utilisée : [No AI Design Slop de MengTo](https://github.com/MengTo/Skills/blob/main/agent-skills/ui/no-ai-design-slop/SKILL.md), appliquée comme filtre de cohérence et de lisibilité, sans ajouter de dépendance.
+L’accueil enchaîne un hero avec un œil qui suit le curseur, deux bandeaux défilants avec les titres des œuvres, un manifeste, une sélection d’œuvres en cartes holographiques inclinables, un kaléidoscope animé à partir de *Mind maze*, l’éventail des tirages encadrés et la présentation de l’artiste.
+
+Les œuvres ne sont jamais recadrées. Les apparitions au défilement utilisent `animation-timeline: view()` et ne masquent aucun contenu sur les navigateurs qui ne la gèrent pas. Avec `prefers-reduced-motion`, le shader rend une seule image et les animations sont coupées. Sans WebGL, un dégradé CSS prend le relais.
 
 ## Lancer et modifier
 
