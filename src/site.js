@@ -256,8 +256,8 @@ void main(){
   }
 }
 
-/* Music: the Spotify player is loaded only when a visitor asks for it */
-for (const button of document.querySelectorAll('[data-spotify-embed]')) {
+/* Music: the Spotify or Bandcamp player is loaded only when a visitor asks for it */
+for (const button of document.querySelectorAll('[data-spotify-embed], [data-bandcamp-embed]')) {
   const holder = document.getElementById(button.getAttribute('aria-controls'));
   if (!holder) continue;
   button.setAttribute('role', 'button');
@@ -268,9 +268,10 @@ for (const button of document.querySelectorAll('[data-spotify-embed]')) {
     const opening = holder.hidden;
     if (opening) {
       const frame = document.createElement('iframe');
-      frame.src = `https://open.spotify.com/embed/album/${button.dataset.spotifyEmbed}`;
-      frame.title = `Spotify player: ${button.dataset.title}`;
-      frame.height = Number(button.dataset.tracks) > 1 ? 352 : 152;
+      const bandcamp = button.dataset.bandcampEmbed;
+      frame.src = bandcamp ? `https://bandcamp.com/EmbeddedPlayer/album=${bandcamp}/size=large/bgcol=173524/linkcol=7fb58c/artwork=none/transparent=true/` : `https://open.spotify.com/embed/album/${button.dataset.spotifyEmbed}`;
+      frame.title = `${bandcamp ? 'Bandcamp' : 'Spotify'} player: ${button.dataset.title}`;
+      frame.height = bandcamp ? 162 + 33 * Number(button.dataset.tracks) : Number(button.dataset.tracks) > 1 ? 352 : 152;
       frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
       holder.replaceChildren(frame);
     } else {

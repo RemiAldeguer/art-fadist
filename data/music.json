@@ -59,6 +59,52 @@
       ]
     },
     {
+      "slug": "alice-and-the-fading-wonderland",
+      "title": "Alice and the fading wonderland",
+      "kind": "Album",
+      "year": 2021,
+      "credits": "The Fadist",
+      "accent": "#b3a7c9",
+      "cover": "/assets/music/alice.jpg",
+      "coverAlt": "Cover of Alice and the fading wonderland by The Fadist: a pale shape painted among dark green brushstrokes",
+      "bandcampId": "1023276983",
+      "bandcampUrl": "https://thefadist.bandcamp.com/album/alice-and-the-fading-wonderland",
+      "tracks": [
+        {
+          "title": "Going through the woods",
+          "duration": "2:50"
+        },
+        {
+          "title": "Where am I ?",
+          "duration": "1:28"
+        },
+        {
+          "title": "It's getting cold",
+          "duration": "1:04"
+        },
+        {
+          "title": "Entering the mist",
+          "duration": "2:16"
+        },
+        {
+          "title": "These trees reminds me a warm sensation",
+          "duration": "6:22"
+        },
+        {
+          "title": "Everything is alright, as it always used to be",
+          "duration": "2:58"
+        },
+        {
+          "title": "I feel her embrace",
+          "duration": "11:18"
+        },
+        {
+          "title": "My heritage",
+          "duration": "4:18"
+        }
+      ]
+    },
+    {
       "slug": "modern-shift",
       "title": "Modern Shift",
       "kind": "Single",
@@ -200,5 +246,6 @@
       "url": "https://soundcloud.com/thefadist/geezys-journey",
       "date": "2019-10-21"
     }
-  ]
+  ],
+  "bandcampCheckedAt": "2026-12-10"
 }

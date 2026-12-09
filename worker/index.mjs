@@ -79,8 +79,10 @@ async function contact(request, env, url) {
     return json(502, { ok: false, error: 'send_failed' });
   }
   if (!response.ok) {
-    // Status only: the message and the sender stay out of the logs.
-    console.error(`Resend refused the message with status ${response.status}`);
+    // Status and Resend's own error text only: the message and the sender stay out of the logs.
+    let reason = '';
+    try { const body = JSON.parse(await response.text()); reason = oneLine(`${body.name ?? ''} ${body.message ?? ''}`).replace(/[^\s@<>]+@[^\s@<>]+/g, '[address]').slice(0, 300); } catch { /* no readable reason */ }
+    console.error(`Resend refused the message with status ${response.status}${reason ? `: ${reason}` : ''}`);
     return json(502, { ok: false, error: 'send_failed' });
   }
   return json(200, { ok: true });

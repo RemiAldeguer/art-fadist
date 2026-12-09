@@ -84,11 +84,11 @@ assert.equal(jsonLd(exhibitionsHtml).flatMap(n=>n.mainEntity?.itemListElement||[
 const music=JSON.parse(await readFile('data/music.json','utf8'));
 const musicHtml=await readFile('dist/music/index.html','utf8');
 for(const r of music.releases) {
-  assert(musicHtml.includes(`id="${r.slug}"`) && musicHtml.includes(`https://open.spotify.com/album/${r.spotifyId}`),`Release missing from the music page: ${r.slug}`);
+  assert(musicHtml.includes(`id="${r.slug}"`) && musicHtml.includes(r.spotifyId ? `https://open.spotify.com/album/${r.spotifyId}` : r.bandcampUrl),`Release missing from the music page: ${r.slug}`);
   await access(`dist${r.cover}`);
 }
 assert.equal(jsonLd(musicHtml).flatMap(n=>n.mainEntity?.itemListElement||[]).filter(i=>i.item?.['@type']==='MusicAlbum').length,music.releases.length,'Music albums in structured data');
-assert(!/<iframe/i.test(musicHtml),'The Spotify player must only load on request');
+assert(!/<iframe/i.test(musicHtml),'The music players must only load on request');
 const aboutHtml=await readFile('dist/about/index.html','utf8');
 const faqNode=jsonLd(aboutHtml).find(n=>n['@type']==='FAQPage');
 assert(faqNode && faqNode.mainEntity.length>=5 && faqNode.mainEntity.every(q=>aboutHtml.includes(`<h3>${q.name}</h3>`)),'About page: every FAQ question must be visible');
