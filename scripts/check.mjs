@@ -89,6 +89,10 @@ for(const r of music.releases) {
 }
 assert.equal(jsonLd(musicHtml).flatMap(n=>n.mainEntity?.itemListElement||[]).filter(i=>i.item?.['@type']==='MusicAlbum').length,music.releases.length,'Music albums in structured data');
 assert(!/<iframe/i.test(musicHtml),'The Spotify player must only load on request');
+const aboutHtml=await readFile('dist/about/index.html','utf8');
+const faqNode=jsonLd(aboutHtml).find(n=>n['@type']==='FAQPage');
+assert(faqNode && faqNode.mainEntity.length>=5 && faqNode.mainEntity.every(q=>aboutHtml.includes(`<h3>${q.name}</h3>`)),'About page: every FAQ question must be visible');
+for(const file of ['dist/index.html','dist/about/index.html']) assert(/<title>[^<]*Rémi Aldeguer[^<]*<\/title>/.test(await readFile(file,'utf8')),`The artist's name must be in the title of ${file}`);
 const llms=await readFile('dist/llms.txt','utf8');
 assert(llms.startsWith('# Art Fadist\n') && catalogue.products.every(p=>llms.includes(`/produit/${p.slug}/`)),'llms.txt must list every work');
 const robots=await readFile('dist/robots.txt','utf8');

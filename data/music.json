@@ -21,7 +21,11 @@
       "spotifyId": "3Msqw9x7P0p6tJUa1EMxHG",
       "soundcloudUrl": "https://soundcloud.com/thefadist/fay-inytlm",
       "tracks": [
-        { "title": "Time", "with": "Fay", "duration": "3:49" }
+        {
+          "title": "Time",
+          "with": "Fay",
+          "duration": "3:49"
+        }
       ]
     },
     {
@@ -35,10 +39,23 @@
       "coverAlt": "Cover of the Inner Compass EP by The Fadist: an engraved anatomical heart in bloom, with flowers, butterflies and a bird, on sage green paper",
       "spotifyId": "5E6FpBhHlvpki57v0qxWaa",
       "tracks": [
-        { "title": "Falling", "duration": "1:37" },
-        { "title": "The blur within", "duration": "4:14" },
-        { "title": "Wicked D.N.A.", "duration": "3:20" },
-        { "title": "Break apart", "with": "Robocoste", "duration": "4:37" }
+        {
+          "title": "Falling",
+          "duration": "1:37"
+        },
+        {
+          "title": "The blur within",
+          "duration": "4:14"
+        },
+        {
+          "title": "Wicked D.N.A.",
+          "duration": "3:20"
+        },
+        {
+          "title": "Break apart",
+          "with": "Robocoste",
+          "duration": "4:37"
+        }
       ]
     },
     {
@@ -52,15 +69,136 @@
       "coverAlt": "Cover of Modern Shift by The Fadist and Robocoste: a couple holding hands in front of a window, watching an endless line of men in bowler hats, in black and white",
       "spotifyId": "1VRNM1ghKI7A1a6AwGcH4I",
       "tracks": [
-        { "title": "Modern Shift", "with": "Robocoste and Kwondree", "duration": "4:40" }
+        {
+          "title": "Modern Shift",
+          "with": "Robocoste and Kwondree",
+          "duration": "4:40"
+        }
       ]
     }
   ],
-  "vault": [
-    { "title": "My Heritage", "year": 2021, "url": "https://soundcloud.com/thefadist/my-heritage-1" },
-    { "title": "I Feel Her Embrace", "year": 2021, "url": "https://soundcloud.com/thefadist/i-feel-her-embrace-1" },
-    { "title": "Everything Is Alright, As It Always Used To Be", "year": 2021, "url": "https://soundcloud.com/thefadist/everything-is-alright-as-it-1" },
-    { "title": "These Trees Reminds Me A Warm Sensation", "year": 2021, "url": "https://soundcloud.com/thefadist/these-trees-reminds-me-a-1" },
-    { "title": "Entering the mist", "year": 2021, "url": "https://soundcloud.com/thefadist/serenade-1" }
+  "soundcloudCheckedAt": "2026-12-10",
+  "soundcloud": [
+    {
+      "title": "Fay & The Fadist - Time",
+      "url": "https://soundcloud.com/thefadist/fay-inytlm",
+      "date": "2022-04-17"
+    },
+    {
+      "title": "Break Apart (ft. Robocoste)",
+      "url": "https://soundcloud.com/thefadist/break-appart-ft-robocoste",
+      "date": "2021-09-30"
+    },
+    {
+      "title": "Falling",
+      "url": "https://soundcloud.com/thefadist/intro-inner-compass",
+      "date": "2021-06-03"
+    },
+    {
+      "title": "Wicked DNA",
+      "url": "https://soundcloud.com/thefadist/wicked-dna",
+      "date": "2021-05-03"
+    },
+    {
+      "title": "The blur within",
+      "url": "https://soundcloud.com/thefadist/broken-tape",
+      "date": "2021-04-19"
+    },
+    {
+      "title": "My Heritage",
+      "url": "https://soundcloud.com/thefadist/my-heritage-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "I Feel Her Embrace",
+      "url": "https://soundcloud.com/thefadist/i-feel-her-embrace-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "Everything Is Alright, As It Always Used To Be",
+      "url": "https://soundcloud.com/thefadist/everything-is-alright-as-it-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "These Trees Reminds Me A Warm Sensation",
+      "url": "https://soundcloud.com/thefadist/these-trees-reminds-me-a-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "Entering the mist",
+      "url": "https://soundcloud.com/thefadist/serenade-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "It's Getting Colder",
+      "url": "https://soundcloud.com/thefadist/its-getting-colder-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "Where Am I",
+      "url": "https://soundcloud.com/thefadist/where-am-i-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "Going Through The Woods",
+      "url": "https://soundcloud.com/thefadist/going-through-the-woods-1",
+      "date": "2021-03-28"
+    },
+    {
+      "title": "Memories of a hollow mind",
+      "url": "https://soundcloud.com/thefadist/memories-of-a-hollow-mind",
+      "date": "2021-02-07"
+    },
+    {
+      "title": "Fallacy",
+      "url": "https://soundcloud.com/thefadist/fallacy",
+      "date": "2020-04-28"
+    },
+    {
+      "title": "The Fadist & Robocoste - Modern Shift",
+      "url": "https://soundcloud.com/thefadist/modernshift",
+      "date": "2020-03-30"
+    },
+    {
+      "title": "Blissful mist",
+      "url": "https://soundcloud.com/thefadist/fadera",
+      "date": "2020-02-06"
+    },
+    {
+      "title": "Blackout",
+      "url": "https://soundcloud.com/thefadist/blackout",
+      "date": "2019-12-14"
+    },
+    {
+      "title": "Deep Thoughts mix Vol: 1",
+      "url": "https://soundcloud.com/thefadist/mixtape-1",
+      "date": "2019-12-05"
+    },
+    {
+      "title": "The Fadist & Kwondree - Dreamn't",
+      "url": "https://soundcloud.com/thefadist/dreamnt-kwondree",
+      "date": "2019-12-04"
+    },
+    {
+      "title": "Modern Melancholy: A Special Interview",
+      "url": "https://soundcloud.com/thefadist/modern-melancoly-a-special-interview",
+      "date": "2019-11-28"
+    },
+    {
+      "title": "Modern Melancholy",
+      "url": "https://soundcloud.com/thefadist/modern-melancoly-4",
+      "date": "2019-11-08",
+      "as": "Geezy"
+    },
+    {
+      "title": "Dreamn't",
+      "url": "https://soundcloud.com/thefadist/dreamnt",
+      "date": "2019-11-01"
+    },
+    {
+      "title": "Geezy's Journey",
+      "url": "https://soundcloud.com/thefadist/geezys-journey",
+      "date": "2019-10-21"
+    }
   ]
 }

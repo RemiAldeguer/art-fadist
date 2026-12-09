@@ -277,3 +277,32 @@ for (const button of document.querySelectorAll('[data-spotify-embed]')) {
     button.querySelector('span')?.replaceChildren(opening ? '×' : '▶');
   });
 }
+
+/* Music: one SoundCloud player at a time, loaded only when a title is pressed */
+const soundcloudLinks = [...document.querySelectorAll('[data-soundcloud-embed]')];
+for (const link of soundcloudLinks) {
+  link.setAttribute('role', 'button');
+  link.setAttribute('aria-expanded', 'false');
+  link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const opening = link.getAttribute('aria-expanded') !== 'true';
+    for (const other of soundcloudLinks) {
+      const holder = document.getElementById(other.getAttribute('aria-controls'));
+      holder.replaceChildren();
+      holder.hidden = true;
+      other.setAttribute('aria-expanded', 'false');
+      other.querySelector('.vault-no').textContent = '▶';
+    }
+    if (!opening) return;
+    const holder = document.getElementById(link.getAttribute('aria-controls'));
+    const frame = document.createElement('iframe');
+    frame.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(link.href)}&color=%237fb58c&auto_play=true&hide_related=true&show_comments=false&show_reposts=false&show_teaser=false`;
+    frame.title = `SoundCloud player: ${link.dataset.title}`;
+    frame.allow = 'autoplay';
+    holder.replaceChildren(frame);
+    holder.hidden = false;
+    link.setAttribute('aria-expanded', 'true');
+    link.querySelector('.vault-no').textContent = '×';
+  });
+}
