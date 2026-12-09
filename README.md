@@ -79,6 +79,10 @@ La page `/music/` vient de `data/music.json`, relevé le 9 décembre 2026 sur Sp
 
 Référencement du nom : la page « Meet Fadist » porte le titre « Rémi Aldeguer, painter and musician known as Fadist », une section de questions et réponses (« Who is Rémi Aldeguer? », etc.) reprise en données structurées `FAQPage` et dans `llms.txt`, et la fiche `Person` commune à toutes les pages (prénom, nom, alias Fadist, Art Fadist, The Fadist, métiers, profils Spotify, SoundCloud, Bandcamp, YouTube, Instagram). `/remi-aldeguer/` redirige vers `/about/`.
 
+Moteurs de recherche : la propriété de domaine `art-fadist.com` est validée dans Google Search Console depuis le 10 décembre 2026 (compte Google personnel de l’artiste) par un enregistrement TXT `google-site-verification` à la racine de la zone Cloudflare, à ne pas supprimer. Le sitemap `https://art-fadist.com/sitemap.xml` y est envoyé. Bing Webmaster Tools reste à déclarer.
+
+Mobile : sous 1100 px, chaque titre de page est dimensionné pour que son mot le plus long tienne à l’écran (variable `--w` calculée par `scripts/build.mjs` à partir des largeurs de lettres de la police Syne). Sous 640 px, la collection passe sur deux colonnes, les filtres défilent horizontalement et les liens du menu et du pied de page ont une hauteur adaptée au pouce.
+
 ## Mise en ligne et passage sur art-fadist.com
 
 Version Cloudflare (9 décembre 2026) : le site est publié comme Worker à fichiers statiques nommé `art-fadist`, sur https://art-fadist.aldeguer-remi.workers.dev. La configuration est dans `wrangler.jsonc` (dossier `dist/`, page 404 personnalisée, barre oblique finale automatique). Pour republier après `npm run build`, avec Node 22 ou plus récent et Wrangler connecté au compte : `npx wrangler deploy`. Le domaine art-fadist.com n’est pas encore raccordé à cette version : la procédure est dans `cloudflare/BASCULE.md`, avec la zone DNS à importer.

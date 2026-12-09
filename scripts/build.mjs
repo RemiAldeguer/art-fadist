@@ -68,7 +68,17 @@ async function save(path, content) {
   await writeFile(`dist${path}`, content);
 }
 const FONTS = 'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Grenze+Gotisch:wght@700;900&family=Syne:wght@600;700;800&display=swap';
+// Page titles are set in wide Syne capitals. These advance widths (in em) size each title so that
+// its longest word fits a phone screen (--w, used by src/styles.css under 1100px).
+const GLYPH = { A:1.16, B:1.14, C:1.32, D:1.3, E:1.14, F:1.13, G:1.34, H:1.28, I:.42, J:1, K:1.22, L:.94, M:1.58, N:1.3, O:1.33, P:1.18, Q:1.33, R:1.23, S:1.06, T:1.1, U:1.29, V:1.16, W:1.88, X:1.14, Y:1.07, Z:1.2, 1:.53, '.':.35, ',':.3, "'":.3, '’':.3, '!':.39, '?':.86, ':':.35, '-':.59 };
+function titleWidth(html) {
+  const text = html.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, '’');
+  const words = text.split(/\s+|(?<=-)/).filter(Boolean);
+  return Math.max(...words.map(word => [...word.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()].reduce((sum, ch) => sum + (GLYPH[ch] ?? 1.15) - .05, .2)));
+}
+const fitTitles = html => html.replace(/<h1((?:(?!hero-title|style=)[^>])*)>([\s\S]*?)<\/h1>/g, (match, attrs, inner) => `<h1${attrs} style="--w:${titleWidth(inner).toFixed(2)}">${inner}</h1>`);
 function layout(title, description, main, path = '/', opts = {}) {
+  main = fitTitles(main);
   const canonical = abs(path);
   let navigationPath = path;
   if (path.startsWith('/produit/')) navigationPath = products.find(p=>pathFor(p)===path)?.type === 'Framed print' ? '/prints/' : '/collection/';
@@ -109,7 +119,8 @@ let home = homeSource.match(/<main id="main">([\s\S]*?)<\/main>/)[1]
   .replace('<!-- featured -->', featured.map((p, i) => card(p, i)).join(''))
   .replace('<!-- marquee -->', marquee)
   .replace('<!-- kaleidoscope -->', kaleidoscope)
-  .replace('<!-- prints -->', printFan);
+  .replace('<!-- prints -->', printFan)
+  .replace(/View all \d+ works/, `View all ${products.length} works`);
 await save('/index.html', layout('Art Fadist', 'Art Fadist is the gallery of Rémi Aldeguer, the painter known as Fadist: cubist creatures in acrylic on canvas and digital painting, framed prints and custom creature portraits.', home, '/', { image:{ src:'/assets/works/girafe-et-pique-boeufs-x-psylocibin.jpg', alt:'Girafe et Pique-boeufs X Psylocibin, digital painting by Rémi Aldeguer with Xolaplum' }, fullTitle:'Art Fadist | Rémi Aldeguer, painter of cubist creatures', ogTitle:'Art Fadist: find your inner creature', mainEntity:{'@id':ARTIST_ID}, schema:[{ '@type':'ItemList', '@id':abs('/#featured'), name:'Featured works', itemListElement:featured.map((p, i) => ({ '@type':'ListItem', position:i + 1, url:abs(pathFor(p)), name:p.name })) }] }));
 
 const categories = [

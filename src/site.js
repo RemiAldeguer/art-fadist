@@ -26,6 +26,11 @@ if (menuButton && menu) {
   mobileMedia.addEventListener('change', event => { if (!event.matches) closeMenu(); });
 }
 
+/* Collection filters scroll sideways on phones: bring the current one into view */
+const filters = document.querySelector('.category-filters');
+const currentFilter = filters?.querySelector('[aria-current]');
+if (currentFilter && filters.scrollWidth > filters.clientWidth) filters.scrollLeft = currentFilter.getBoundingClientRect().left - filters.getBoundingClientRect().left - (filters.clientWidth - currentFilter.offsetWidth) / 2;
+
 /* Contact forms: sent by the site (Resend); an email draft is the fallback when sending is unavailable */
 const form = document.querySelector('[data-email-form]');
 if (form) {
