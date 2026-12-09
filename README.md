@@ -39,6 +39,8 @@ Les formulaires ouvrent un brouillon dans l’application e-mail du visiteur : i
 
 ## Mise en ligne et passage sur art-fadist.com
 
+Version Cloudflare (9 décembre 2026) : le site est publié comme Worker à fichiers statiques nommé `art-fadist`, sur https://art-fadist.aldeguer-remi.workers.dev. La configuration est dans `wrangler.jsonc` (dossier `dist/`, page 404 personnalisée, barre oblique finale automatique). Pour republier après `npm run build`, avec Node 22 ou plus récent et Wrangler connecté au compte : `npx wrangler deploy`. Le domaine art-fadist.com n’est pas encore raccordé à cette version : la procédure est dans `cloudflare/BASCULE.md`, avec la zone DNS à importer.
+
 La galerie est hébergée via Sites avec un accès public, sans connexion requise. Le manifeste `.openai/hosting.json` identifie cette version. Les domaines `art-fadist.com` et `www.art-fadist.com` sont raccordés côté DNS chez OVH. Le domaine principal utilise les adresses A fournies par Sites et `www` le CNAME `custom-domains.chatgpt.site.`. Les certificats HTTPS sont gérés par l’hébergement. Les enregistrements de messagerie (MX, SPF, DKIM et découverte automatique) et les serveurs DNS OVH sont conservés. L’ancien hébergement WordPress n’a pas été supprimé.
 
 Le choix retenu est une galerie avec prise de contact uniquement. Les liens panier, compte et paiement ont été retirés. Les fiches publient des métadonnées VisualArtwork sans offre commerciale et ouvrent une demande par e-mail avec le nom de l’œuvre. Le raccordement du domaine au nouveau site ne nécessite donc pas de conserver WooCommerce dans le parcours public. Les tests vérifient qu’aucun lien de navigation ne renvoie vers l’ancienne boutique.

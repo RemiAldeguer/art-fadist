@@ -1,0 +1,29 @@
+; Zone art-fadist.com to import into Cloudflare (DNS > Records > Import and Export).
+; Copy of the OVH zone checked on 9 December 2026, without SOA or NS.
+; On import, UNCHECK "Proxy imported DNS records": every record stays DNS only,
+; so the switch changes nothing for the site or the mailbox.
+$ORIGIN art-fadist.com.
+$TTL 3600
+
+; Current site (Sites): kept until the Worker takes over (step 5 of the guide)
+@                                   300  IN A      162.159.143.30
+@                                   300  IN A      172.66.3.26
+www                                 300  IN CNAME  custom-domains.chatgpt.site.
+_openai-site-verification           300  IN TXT    "openai-site-verification=eUhWKvpR-oGSfP14DErNTRnOLZVvhmB7Yhby40FFojM"
+_openai-site-verification.www       300  IN TXT    "openai-site-verification=P1NZ7a65YYW-rij-7sR9f7hJPZK0gxGK9Ab5hunLyYw"
+_cf-custom-hostname                 300  IN TXT    "d05ecf39-717d-4dac-b891-99c6cf2e9aab"
+_cf-custom-hostname.www             300  IN TXT    "8fc64472-9d2f-4c72-91f2-a7c56bfc001f"
+ftp                                      IN CNAME  art-fadist.com.
+
+; OVH mail: never modify
+@                                        IN MX     1 mx1.mail.ovh.net.
+@                                        IN MX     5 mx2.mail.ovh.net.
+@                                        IN MX     100 mx3.mail.ovh.net.
+@                                        IN TXT    "v=spf1 include:mx.ovh.com ~all"
+ovhmo4820746-selector1._domainkey        IN CNAME  ovhmo4820746-selector1._domainkey.589053.lc.dkim.mail.ovh.net.
+ovhmo4820746-selector2._domainkey        IN CNAME  ovhmo4820746-selector2._domainkey.589052.lc.dkim.mail.ovh.net.
+autoconfig                               IN CNAME  mailconfig.ovh.net.
+autodiscover                             IN CNAME  mailconfig.ovh.net.
+_autodiscover._tcp                       IN SRV    0 0 443 mailconfig.ovh.net.
+_imaps._tcp                              IN SRV    0 0 993 ssl0.ovh.net.
+_submission._tcp                         IN SRV    0 0 465 ssl0.ovh.net.

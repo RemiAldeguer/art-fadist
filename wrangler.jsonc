@@ -1,0 +1,18 @@
+{
+	// Art Fadist: static gallery served by Cloudflare Workers (assets only, no server code).
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "art-fadist",
+	"account_id": "4d7d77247a8cededcbae1036b241e0fd",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	},
+	"workers_dev": true,
+	// Uncomment once the art-fadist.com zone is active in Cloudflare (cloudflare/BASCULE.md, step 5).
+	// "routes": [
+	// 	{ "pattern": "art-fadist.com", "custom_domain": true },
+	// 	{ "pattern": "www.art-fadist.com", "custom_domain": true }
+	// ]
+}
