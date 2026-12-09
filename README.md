@@ -50,7 +50,7 @@ Les textes de remplissage des anciennes fiches ont été retirés ; la descripti
 
 ## Formulaires de contact (Resend)
 
-Les formulaires Contact et Custom portrait envoient le message à l’artiste via [Resend](https://resend.com), depuis le Worker (`worker/index.mjs`). Rien n’est stocké. L’e-mail arrive sur `CONTACT_TO` avec l’adresse du visiteur en « Répondre à » : répondre depuis la boîte de réception répond directement au visiteur.
+Les formulaires Contact et Custom portrait envoient le message à l’artiste via [Resend](https://resend.com), depuis le Worker (`worker/index.mjs`). Rien n’est stocké. L’e-mail arrive sur `CONTACT_TO` (secret du Worker) avec l’adresse du visiteur en « Répondre à » : répondre depuis la boîte de réception répond directement au visiteur.
 
 Protections : origine vérifiée, JSON uniquement, taille limitée, champs validés, champ piège invisible et délai minimal de saisie contre les robots. Les journaux ne contiennent que le code d’erreur de Resend, jamais le message. Si l’envoi échoue ou n’est pas configuré, la page ouvre un brouillon d’e-mail, comme avant.
 
@@ -58,7 +58,7 @@ Mise en service :
 
 1. Créer un compte Resend et une clé API (droit « Sending access »).
 2. Enregistrer la clé comme secret du Worker, sans jamais l’écrire dans un fichier : `npx wrangler secret put RESEND_API_KEY`.
-3. Tant que le domaine n’est pas vérifié chez Resend, l’expéditeur `onboarding@resend.dev` ne livre qu’à l’adresse du compte Resend : créer le compte Resend avec `contact.thefadist@gmail.com`, ou changer `CONTACT_TO` dans `wrangler.jsonc`.
+3. Enregistrer le destinataire comme secret : `npx wrangler secret put CONTACT_TO`. Tant que le domaine n’est pas vérifié chez Resend, l’expéditeur `onboarding@resend.dev` ne livre qu’à l’adresse du compte Resend : `CONTACT_TO` est donc cette adresse. Elle reste hors du dépôt, qui est public.
 4. Après la bascule DNS (`cloudflare/BASCULE.md`), vérifier `art-fadist.com` dans Resend (enregistrements DKIM, SPF et MX du sous-domaine d’envoi, à ajouter dans Cloudflare sans toucher aux MX OVH du domaine), puis mettre `CONTACT_FROM` à une adresse du domaine, par exemple `Art Fadist website <site@art-fadist.com>`, et redéployer.
 
 ## Référencement (SEO et GEO)

@@ -14,13 +14,13 @@
 	},
 	"workers_dev": true,
 	"vars": {
-		// Where the forms are delivered, and the sender shown in the mailbox.
-		// CONTACT_FROM must be an address Resend accepts: onboarding@resend.dev only delivers to the
-		// Resend account owner; switch to an @art-fadist.com address once the domain is verified in Resend.
-		"CONTACT_TO": "contact.thefadist@gmail.com",
+		// Sender shown in the mailbox. onboarding@resend.dev only delivers to the Resend account owner;
+		// switch to an @art-fadist.com address once the domain is verified in Resend.
 		"CONTACT_FROM": "Art Fadist website <onboarding@resend.dev>"
 	},
-	// Secret, never committed: npx wrangler secret put RESEND_API_KEY
+	// Secrets, never committed (npx wrangler secret put NAME):
+	//   RESEND_API_KEY  the Resend key named "art-fadist" (sending access only)
+	//   CONTACT_TO      the inbox that receives the forms, kept out of this public repository
 	// Uncomment once the art-fadist.com zone is active in Cloudflare (cloudflare/BASCULE.md, step 5).
 	// "routes": [
 	// 	{ "pattern": "art-fadist.com", "custom_domain": true },
