@@ -55,6 +55,8 @@ npx wrangler login
 
 ## 5. Brancher le Worker sur art-fadist.com et www
 
+**Fait le 9 décembre 2026 à 19 h 45.** Wrangler reconnecté, A et `www` de l’ancien site supprimés, `routes` activé, Worker déployé : le nouveau site répond sur art-fadist.com et www (certificats émis). Ajouts dans Cloudflare : « Always Use HTTPS » (SSL/TLS > Edge Certificates) et la règle de redirection « Redirect from WWW to root » (301 de www vers art-fadist.com, chemin et paramètres conservés).
+
 1. Dans Cloudflare > DNS, supprimer les deux enregistrements A de `art-fadist.com` et le CNAME `www`. Le site est alors injoignable pendant une minute environ.
 2. Dans [wrangler.jsonc](../wrangler.jsonc), décommenter le bloc `routes`.
 3. Depuis `art-fadist/`, lancer `npm run build` puis `npx wrangler deploy`.

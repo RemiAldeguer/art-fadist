@@ -21,9 +21,9 @@
 	// Secrets, never committed (npx wrangler secret put NAME):
 	//   RESEND_API_KEY  the Resend key named "art-fadist" (sending access only)
 	//   CONTACT_TO      the inbox that receives the forms, kept out of this public repository
-	// Uncomment once the art-fadist.com zone is active in Cloudflare (cloudflare/BASCULE.md, step 5).
-	// "routes": [
-	// 	{ "pattern": "art-fadist.com", "custom_domain": true },
-	// 	{ "pattern": "www.art-fadist.com", "custom_domain": true }
-	// ]
+	// Custom domains, live since the art-fadist.com zone moved to Cloudflare (cloudflare/BASCULE.md, step 5).
+	"routes": [
+		{ "pattern": "art-fadist.com", "custom_domain": true },
+		{ "pattern": "www.art-fadist.com", "custom_domain": true }
+	]
 }
