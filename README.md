@@ -39,6 +39,8 @@ Ouvrir `http://127.0.0.1:4173/`. Le dossier `dist/` peut être hébergé comme u
 
 Catalogue importé le **7 octobre 2026** depuis l’API publique du site : 24 œuvres, dont 4 tirages. Les données historiques de prix et de stock restent dans le fichier source ; les prix, offres d’achat et liens WooCommerce ne sont plus affichés. Les visiteurs contactent directement l’artiste à propos d’une œuvre. Aucun compte client, commande ou donnée privée n’a été importé.
 
+Mise à jour du **9 décembre 2026** depuis le compte Instagram de l’artiste (@art_fadist) : 15 œuvres ajoutées, soit 39 au total. Titres, techniques et dimensions viennent des légendes des publications ; les images sont celles des publications, sauf Beasts, tirée du fichier de l’artiste. Ces fiches portent `source: "instagram"` et le lien de la publication, sans prix ni lien de boutique. Les peintures numériques ont le type `Digital painting` et figurent dans la collection, pas dans les tirages encadrés.
+
 Les textes de remplissage des anciennes fiches ont été retirés ; la description incohérente de Beating dots a été omise. Les dimensions de neuf toiles proviennent des fichiers de l’artiste ou d’une description publique vérifiée. Les tirages indiquent uniquement la dimension du cadre vérifiée (30 × 40 cm).
 
 Les formulaires ouvrent un brouillon dans l’application e-mail du visiteur : ils n’envoient ni ne stockent de messages sur un serveur. Le libellé et les instructions rendent ce comportement explicite.

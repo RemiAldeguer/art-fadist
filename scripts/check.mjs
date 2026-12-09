@@ -7,10 +7,11 @@ async function walk(dir) {
   return (await Promise.all(entries.map(e => e.isDirectory() ? walk(join(dir,e.name)) : join(dir,e.name)))).flat();
 }
 const catalogue=JSON.parse(await readFile('data/catalogue.json','utf8'));
-assert.equal(catalogue.products.length,24);
+assert.equal(catalogue.products.length,39);
+assert.equal(catalogue.products.filter(p=>p.source==='instagram').length,15);
 assert.equal(catalogue.products.filter(p=>p.type==='Framed print').length,4);
 assert.equal(catalogue.products.filter(p=>!p.inStock).length,3);
-assert.equal(new Set(catalogue.products.map(p=>p.slug)).size,24);
+assert.equal(new Set(catalogue.products.map(p=>p.slug)).size,catalogue.products.length);
 const files=await walk('dist');
 assert.equal(files.filter(f=>/^dist\/produit\/.+\/index\.html$/.test(f)).length, catalogue.products.length, 'Stale generated product pages');
 let links=0;
@@ -36,8 +37,15 @@ for(const file of files.filter(f=>f.endsWith('.html'))) {
   if(schema) JSON.parse(schema[1]);
 }
 for(const p of catalogue.products) {
-  assert(p.price>0 && p.currency==='EUR',`Invalid price ${p.slug}`);
-  assert.equal(new URL(p.shopUrl).origin,'https://art-fadist.com');
+  await access(`dist${p.image}`).catch(()=>assert.fail(`Missing image for ${p.slug}`));
+  if(p.source==='instagram') {
+    // Works added from the artist's Instagram: no shop record, so no price or shop link.
+    assert(p.price===null && !('shopUrl' in p),`Instagram work carries shop data ${p.slug}`);
+    assert(new URL(p.instagramUrl).href.startsWith('https://www.instagram.com/art_fadist/p/'),`Invalid Instagram source ${p.slug}`);
+  } else {
+    assert(p.price>0 && p.currency==='EUR',`Invalid price ${p.slug}`);
+    assert.equal(new URL(p.shopUrl).origin,'https://art-fadist.com');
+  }
   const html=await readFile(`dist/produit/${p.slug}/index.html`,'utf8');
   if(!p.inStock) assert(!html.includes('buy-button'),`Sold-out work has purchase button ${p.slug}`);
   const enquiry=html.match(/class="button enquiry-button" href="([^"]+)"/);
@@ -50,4 +58,4 @@ for(const p of catalogue.products) {
   assert.equal(artwork['@type'],'VisualArtwork');
   assert(!('offers' in artwork),`Gallery still publishes purchase offers for ${p.slug}`);
 }
-console.log(`Validated ${files.filter(f=>f.endsWith('.html')).length} pages, ${links} local links, all 24 product records and sold-out states.`);
+console.log(`Validated ${files.filter(f=>f.endsWith('.html')).length} pages, ${links} local links, all ${catalogue.products.length} product records and sold-out states.`);
