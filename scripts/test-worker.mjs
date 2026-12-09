@@ -23,13 +23,20 @@ try {
   let mail = JSON.parse(sent[0].init.body);
   assert.deepEqual(mail.to, ['artist@example.test']); assert.equal(mail.from, 'Site <site@example.test>');
   assert.equal(mail.reply_to, 'ada@example.test'); assert.equal(mail.subject, 'Art Fadist contact: Ada Lovelace');
-  assert(mail.text.includes('Hello\nI love Triality.') && !('html' in mail));
+  assert(mail.text.includes('Hello\nI love Triality.'));
+  assert(mail.html.includes('Ada Lovelace') && mail.html.includes('Hello<br>I love Triality.') && mail.html.includes('mailto:ada@example.test?subject='));
   assert.equal(r.response.headers.get('Cache-Control'), 'no-store');
 
   r = await call(post({ ...valid, form: 'portrait', portraitType: 'Abstract portrait', gift: true }));
   mail = JSON.parse(sent[0].init.body);
   assert.equal(mail.subject, 'Custom portrait request: Ada Lovelace');
   assert(mail.text.includes('Portrait: Abstract portrait') && mail.text.includes('Gift: Yes'));
+
+  // Nothing typed by the visitor reaches the HTML email as markup.
+  r = await call(post({ ...valid, name: '<b>Eve</b>', message: '<script>alert(1)</script> & "quotes"', form: 'portrait' }));
+  mail = JSON.parse(sent[0].init.body);
+  assert(!/<script|<b>Eve/.test(mail.html) && mail.html.includes('&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;quotes&quot;') && mail.html.includes('&lt;b&gt;Eve&lt;/b&gt;'));
+  assert(!/font-style:\s*italic|<em|<i>|\u2014/.test(mail.html));
 
   // A name cannot smuggle extra lines into the subject.
   r = await call(post({ ...valid, name: 'Eve\r\nBcc: x@example.test' }));

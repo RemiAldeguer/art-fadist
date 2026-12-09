@@ -27,6 +27,37 @@ export function validate(input) {
   return { value: { form, name, email, message, portraitType, gift: input.gift === true || input.gift === 'yes' } };
 }
 
+// The emails link to the public site, whatever address served the form.
+const SITE = 'https://art-fadist.com';
+const FONT = "'Syne','Helvetica Neue',Helvetica,Arial,sans-serif";
+const TEXT_FONT = "'DM Sans','Helvetica Neue',Helvetica,Arial,sans-serif";
+const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// HTML version of the notification, in the colours of the site: night ground, cream card with a pink edge, lime accents.
+// Tables and inline styles only, so that mail apps render it; every value typed by the visitor is escaped.
+export function emailHtml(data) {
+  const portrait = data.form === 'portrait';
+  const name = escapeHtml(data.name), email = escapeHtml(data.email);
+  const firstName = escapeHtml(data.name.split(' ')[0]);
+  const replyHref = escapeHtml(`mailto:${encodeURIComponent(data.email).replace(/%40/g, '@')}?subject=${encodeURIComponent(portrait ? 'Your custom portrait request' : 'Your message to Art Fadist')}`);
+  const message = escapeHtml(data.message).replace(/\n/g, '<br>');
+  const preview = escapeHtml(data.message.replace(/\s+/g, ' ').slice(0, 110));
+  const tag = (label, background) => `<span style="display:inline-block;padding:7px 14px;border:2px solid #050508;border-radius:999px;background:${background};color:#050508;font-family:${FONT};font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.2">${label}</span>`;
+  const fact = (label, value) => `<td style="padding:0 10px 10px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:10px 14px;border:1px solid #2c3140;border-radius:14px;background:#10141f"><div style="font-family:${FONT};font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#bfdc74;line-height:1.3">${label}</div><div style="font-family:${TEXT_FONT};font-size:15px;color:#f3ecdc;line-height:1.4">${value}</div></td></tr></table></td>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>${portrait ? 'Custom portrait request' : 'New message'}</title></head>`
+    + `<body style="margin:0;padding:0;background:#08090d"><div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#08090d">${preview}</div>`
+    + `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#08090d" style="background:#08090d"><tr><td align="center" style="padding:28px 14px 36px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">`
+    + `<tr><td style="padding:0 6px 26px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-right:14px"><a href="${SITE}/"><img src="${SITE}/assets/email-orb.png" width="48" height="48" alt="" style="display:block;width:48px;height:48px;border:3px solid #050508;border-radius:50%;background:#10141f"></a></td><td style="font-family:${FONT};font-size:19px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1"><a href="${SITE}/" style="color:#f3ecdc;text-decoration:none">Art <span style="color:#bfdc74">Fadist</span></a></td></tr></table></td></tr>`
+    + `<tr><td style="padding:0 6px">${tag(portrait ? 'Custom portrait request' : 'New message', portrait ? '#ff3f7f' : '#bfdc74')}</td></tr>`
+    + `<tr><td style="padding:16px 6px 4px;font-family:${FONT};font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#f3ecdc">${name}</td></tr>`
+    + `<tr><td style="padding:0 6px 20px;font-family:${TEXT_FONT};font-size:16px;line-height:1.5"><a href="${replyHref}" style="color:#bfdc74;text-decoration:underline">${email}</a></td></tr>`
+    + (portrait ? `<tr><td style="padding:0 6px 8px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${fact('Portrait', escapeHtml(data.portraitType))}${fact('Gift', data.gift ? 'Yes' : 'No')}</tr></table></td></tr>` : '')
+    + `<tr><td style="padding:0 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:24px 24px 26px;background:#f3ecdc;border:3px solid #050508;border-right:9px solid #ff3f7f;border-bottom:9px solid #ff3f7f;border-radius:22px;font-family:${TEXT_FONT};font-size:17px;line-height:1.6;color:#050508;word-break:break-word">${message}</td></tr></table></td></tr>`
+    + `<tr><td style="padding:26px 6px 0"><a href="${replyHref}" style="display:inline-block;padding:14px 26px;background:#bfdc74;border:3px solid #050508;border-radius:999px;font-family:${FONT};font-size:15px;font-weight:800;color:#050508;text-decoration:none">Reply to ${firstName}</a></td></tr>`
+    + `<tr><td style="padding:30px 6px 0;font-family:${TEXT_FONT};font-size:13px;line-height:1.6;color:#c5c8bd">Sent from the ${portrait ? 'custom portrait' : 'contact'} form of <a href="${SITE}/" style="color:#c5c8bd">art-fadist.com</a>. Replying to this email answers ${firstName} directly.</td></tr>`
+    + `</table></td></tr></table></body></html>`;
+}
+
 export function buildEmail(data, env) {
   const portrait = data.form === 'portrait';
   const lines = [
@@ -45,7 +76,8 @@ export function buildEmail(data, env) {
     to: [env.CONTACT_TO],
     reply_to: data.email,
     subject: `${portrait ? 'Custom portrait request' : 'Art Fadist contact'}: ${data.name}`,
-    text: lines.join('\n')
+    text: lines.join('\n'),
+    html: emailHtml(data)
   };
 }
 
