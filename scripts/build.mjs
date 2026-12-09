@@ -109,7 +109,7 @@ let home = homeSource.match(/<main id="main">([\s\S]*?)<\/main>/)[1]
   .replace('<!-- marquee -->', marquee)
   .replace('<!-- kaleidoscope -->', kaleidoscope)
   .replace('<!-- prints -->', printFan);
-await save('/index.html', layout('Art Fadist', 'Art Fadist is the gallery of the painter Rémi Aldeguer: cubist creatures in acrylic on canvas and digital painting, framed prints and custom creature portraits.', home, '/', { fullTitle:'Art Fadist | Paintings and cubist creatures by Rémi Aldeguer', ogTitle:'Art Fadist: find your inner creature', mainEntity:{'@id':ARTIST_ID}, schema:[{ '@type':'ItemList', '@id':abs('/#featured'), name:'Featured works', itemListElement:featured.map((p, i) => ({ '@type':'ListItem', position:i + 1, url:abs(pathFor(p)), name:p.name })) }] }));
+await save('/index.html', layout('Art Fadist', 'Art Fadist is the gallery of the painter Rémi Aldeguer: cubist creatures in acrylic on canvas and digital painting, framed prints and custom creature portraits.', home, '/', { image:{ src:'/assets/works/girafe-et-pique-boeufs-x-psylocibin.jpg', alt:'Girafe et Pique-boeufs X Psylocibin, digital painting by Rémi Aldeguer with Xolaplum' }, fullTitle:'Art Fadist | Paintings and cubist creatures by Rémi Aldeguer', ogTitle:'Art Fadist: find your inner creature', mainEntity:{'@id':ARTIST_ID}, schema:[{ '@type':'ItemList', '@id':abs('/#featured'), name:'Featured works', itemListElement:featured.map((p, i) => ({ '@type':'ListItem', position:i + 1, url:abs(pathFor(p)), name:p.name })) }] }));
 
 const categories = [
   ['all','All works'], ['abstract','Paintings'], ['creatures','Creatures'], ['portrait','Portraits'], ['disease','Disease'], ['liminal-visions','Liminal visions'], ['prints','Framed prints']

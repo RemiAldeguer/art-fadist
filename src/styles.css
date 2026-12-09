@@ -86,10 +86,10 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 .brand-name b{font-weight:800;color:var(--lime)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .site-header nav{display:flex;gap:6px;font-size:14px;font-weight:600}
-.site-header nav a{padding:9px 15px;border-radius:999px;border:2px solid transparent;transition:background .2s,color .2s,transform .2s var(--pop),border-color .2s}
+.site-header nav a{white-space:nowrap;padding:9px 15px;border-radius:999px;border:2px solid transparent;transition:background .2s,color .2s,transform .2s var(--pop),border-color .2s}
 .site-header nav a:hover{border-color:var(--cream);transform:rotate(-3deg)}
 .site-header nav a[aria-current]{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.header-contact{font-family:var(--display);font-weight:800;font-size:14px;padding:10px 20px;border-radius:999px;background:var(--pink);color:var(--ink);border:var(--stroke) solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s var(--pop),box-shadow .2s var(--pop)}
+.header-contact{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:14px;padding:10px 20px;border-radius:999px;background:var(--pink);color:var(--ink);border:var(--stroke) solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s var(--pop),box-shadow .2s var(--pop)}
 .header-contact:hover,.header-contact[aria-current]{transform:translate(-2px,-2px) rotate(3deg);box-shadow:6px 6px 0 var(--ink)}
 .menu-toggle{display:none}
 .mobile-menu[hidden]{display:none}
@@ -117,7 +117,8 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 @keyframes float{50%{translate:0 -14px}}
 .hero-art figcaption{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:26px;font-size:14px}
 .hero-art figcaption span:first-child{font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:-.01em;background:var(--cream);color:var(--ink);padding:4px 12px;border:var(--stroke) solid var(--ink);border-radius:10px;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink)}
-.hero-art figcaption span:last-child{color:var(--muted);font-weight:600}
+.hero-art figcaption span:first-child{text-wrap:balance;line-height:1.15}
+.hero-art figcaption span:last-child{color:var(--muted);font-weight:600;white-space:nowrap}
 .eye-badge{position:absolute;left:-64px;top:-56px;width:150px;height:150px;pointer-events:none;z-index:2}
 .eye-ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
 .eye-ring text{font-family:var(--display);font-weight:800;font-size:15.4px;letter-spacing:.2em;fill:var(--cream);stroke:var(--ink);stroke-width:3px;paint-order:stroke fill}
@@ -360,12 +361,15 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 @keyframes word{from{opacity:.1;transform:translateY(.4em) rotate(8deg) scale(.7)}to{opacity:1;transform:none}}
 
 /* Responsive */
-@media (max-width:1100px){
+/* Full navbar needs about 1260px; below that the Menu button takes over */
+@media (max-width:1280px){
   .site-header nav{display:none}
   .menu-toggle{display:inline-flex;align-items:center;gap:8px;border:var(--stroke) solid var(--ink);border-radius:999px;padding:9px 18px;background:var(--sun);color:var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-weight:800;font-size:14px}
   .menu-toggle span{display:inline-block;transition:transform .5s var(--pop)}
   .menu-toggle[aria-expanded=true] span{transform:rotate(180deg)}
   .header-contact{display:none}
+}
+@media (max-width:1100px){
   .hero{grid-template-columns:1fr;min-height:0;padding-top:40px}
   .hero-art{width:min(100%,500px);margin-top:30px}
   .scroll-cue{display:none}
