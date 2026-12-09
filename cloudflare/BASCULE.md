@@ -34,11 +34,11 @@ Cloudflare affiche alors deux serveurs DNS du type `xxx.ns.cloudflare.com`.
 
 ## 3. Changer les serveurs DNS chez OVH
 
-Pas avant le 10 décembre 2026 vers 18 h 30 (fin du cache DNSSEC de 24 h).
+Prévu le 10 décembre 2026 vers 18 h 30 (fin du cache DNSSEC de 24 h). **Fait le 9 décembre 2026 vers 19 h 35**, à la demande de l’artiste, en acceptant le petit risque lié au cache DNSSEC : Google et Cloudflare n’avaient déjà plus l’ancienne clé, OVH signait encore sa zone.
 
 OVH > art-fadist.com > Serveurs DNS > Modifier : remplacer `dns108.ovh.net` et `ns108.ovh.net` par `kenneth.ns.cloudflare.com` et `mimi.ns.cloudflare.com`.
 
-À ce stade, rien ne change pour les visiteurs ni pour les e-mails : Cloudflare sert exactement les mêmes enregistrements. Attendre que Cloudflare indique le domaine **Active** (de quelques minutes à 24 h), puis vérifier :
+À ce stade, rien ne change pour les visiteurs ni pour les e-mails : Cloudflare sert exactement les mêmes enregistrements. Attendre que Cloudflare indique le domaine **Active** (de quelques minutes à 24 h), puis vérifier. Registre .com à jour et zone **Active** dès 19 h 40 le 9 décembre ; site et MX résolus normalement par Google et Cloudflare :
 
 ```sh
 dig +short NS art-fadist.com
