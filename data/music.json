@@ -1,0 +1,66 @@
+{
+  "source": "https://open.spotify.com/artist/4WyzSCRjXfXwgNqwMCyc4y",
+  "checkedAt": "2026-12-09",
+  "artistName": "The Fadist",
+  "links": {
+    "spotify": "https://open.spotify.com/artist/4WyzSCRjXfXwgNqwMCyc4y",
+    "soundcloud": "https://soundcloud.com/thefadist",
+    "bandcamp": "https://thefadist.bandcamp.com/",
+    "youtube": "https://www.youtube.com/channel/UCuYO-mbAUzWGaHOOmFlbMlA"
+  },
+  "releases": [
+    {
+      "slug": "time",
+      "title": "Time",
+      "kind": "Single",
+      "year": 2022,
+      "credits": "The Fadist with Fay",
+      "accent": "#7a5cff",
+      "cover": "/assets/music/time.jpg",
+      "coverAlt": "Cover of Time by Fay and The Fadist: three blurred faces turning inside a violet ring on a black ground",
+      "spotifyId": "3Msqw9x7P0p6tJUa1EMxHG",
+      "soundcloudUrl": "https://soundcloud.com/thefadist/fay-inytlm",
+      "tracks": [
+        { "title": "Time", "with": "Fay", "duration": "3:49" }
+      ]
+    },
+    {
+      "slug": "inner-compass",
+      "title": "Inner Compass",
+      "kind": "EP",
+      "year": 2021,
+      "credits": "The Fadist",
+      "accent": "#e2553f",
+      "cover": "/assets/music/inner-compass.jpg",
+      "coverAlt": "Cover of the Inner Compass EP by The Fadist: an engraved anatomical heart in bloom, with flowers, butterflies and a bird, on sage green paper",
+      "spotifyId": "5E6FpBhHlvpki57v0qxWaa",
+      "tracks": [
+        { "title": "Falling", "duration": "1:37" },
+        { "title": "The blur within", "duration": "4:14" },
+        { "title": "Wicked D.N.A.", "duration": "3:20" },
+        { "title": "Break apart", "with": "Robocoste", "duration": "4:37" }
+      ]
+    },
+    {
+      "slug": "modern-shift",
+      "title": "Modern Shift",
+      "kind": "Single",
+      "year": 2020,
+      "credits": "The Fadist and Robocoste, with Kwondree",
+      "accent": "#b9b9b4",
+      "cover": "/assets/music/modern-shift.jpg",
+      "coverAlt": "Cover of Modern Shift by The Fadist and Robocoste: a couple holding hands in front of a window, watching an endless line of men in bowler hats, in black and white",
+      "spotifyId": "1VRNM1ghKI7A1a6AwGcH4I",
+      "tracks": [
+        { "title": "Modern Shift", "with": "Robocoste and Kwondree", "duration": "4:40" }
+      ]
+    }
+  ],
+  "vault": [
+    { "title": "My Heritage", "year": 2021, "url": "https://soundcloud.com/thefadist/my-heritage-1" },
+    { "title": "I Feel Her Embrace", "year": 2021, "url": "https://soundcloud.com/thefadist/i-feel-her-embrace-1" },
+    { "title": "Everything Is Alright, As It Always Used To Be", "year": 2021, "url": "https://soundcloud.com/thefadist/everything-is-alright-as-it-1" },
+    { "title": "These Trees Reminds Me A Warm Sensation", "year": 2021, "url": "https://soundcloud.com/thefadist/these-trees-reminds-me-a-1" },
+    { "title": "Entering the mist", "year": 2021, "url": "https://soundcloud.com/thefadist/serenade-1" }
+  ]
+}

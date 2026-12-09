@@ -250,3 +250,30 @@ void main(){
     }
   }
 }
+
+/* Music: the Spotify player is loaded only when a visitor asks for it */
+for (const button of document.querySelectorAll('[data-spotify-embed]')) {
+  const holder = document.getElementById(button.getAttribute('aria-controls'));
+  if (!holder) continue;
+  button.setAttribute('role', 'button');
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const opening = holder.hidden;
+    if (opening) {
+      const frame = document.createElement('iframe');
+      frame.src = `https://open.spotify.com/embed/album/${button.dataset.spotifyEmbed}`;
+      frame.title = `Spotify player: ${button.dataset.title}`;
+      frame.height = Number(button.dataset.tracks) > 1 ? 352 : 152;
+      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      holder.replaceChildren(frame);
+    } else {
+      holder.replaceChildren();
+    }
+    holder.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+    button.firstChild.textContent = opening ? 'Close player ' : 'Play here ';
+    button.querySelector('span')?.replaceChildren(opening ? '×' : '▶');
+  });
+}

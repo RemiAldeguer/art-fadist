@@ -81,6 +81,14 @@ for(const e of exhibitions) {
   await access(`dist${e.image}`).catch(()=>assert.fail(`Missing exhibition image ${e.image}`));
 }
 assert.equal(jsonLd(exhibitionsHtml).flatMap(n=>n.mainEntity?.itemListElement||[]).filter(i=>i.item?.['@type']==='ExhibitionEvent').length,exhibitions.length,'Exhibition events in structured data');
+const music=JSON.parse(await readFile('data/music.json','utf8'));
+const musicHtml=await readFile('dist/music/index.html','utf8');
+for(const r of music.releases) {
+  assert(musicHtml.includes(`id="${r.slug}"`) && musicHtml.includes(`https://open.spotify.com/album/${r.spotifyId}`),`Release missing from the music page: ${r.slug}`);
+  await access(`dist${r.cover}`);
+}
+assert.equal(jsonLd(musicHtml).flatMap(n=>n.mainEntity?.itemListElement||[]).filter(i=>i.item?.['@type']==='MusicAlbum').length,music.releases.length,'Music albums in structured data');
+assert(!/<iframe/i.test(musicHtml),'The Spotify player must only load on request');
 const llms=await readFile('dist/llms.txt','utf8');
 assert(llms.startsWith('# Art Fadist\n') && catalogue.products.every(p=>llms.includes(`/produit/${p.slug}/`)),'llms.txt must list every work');
 const robots=await readFile('dist/robots.txt','utf8');

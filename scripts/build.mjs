@@ -6,8 +6,9 @@ const catalogue = JSON.parse(await readFile('data/catalogue.json', 'utf8'));
 const products = catalogue.products;
 const homeSource = await readFile('src/home.html', 'utf8');
 const { exhibitions } = JSON.parse(await readFile('data/exhibitions.json', 'utf8'));
+const music = JSON.parse(await readFile('data/music.json', 'utf8'));
 // These directories contain only generated pages; keep all original assets.
-for (const directory of ['produit', 'categorie-produit', 'journal', 'exhibitions', 'about-me', 'get-your-custom-creature-portrait', 'blog', 'exposition-a-la-galerie-ephemere-de-sucy-en-brie']) {
+for (const directory of ['produit', 'categorie-produit', 'journal', 'exhibitions', 'music', 'about-me', 'get-your-custom-creature-portrait', 'blog', 'exposition-a-la-galerie-ephemere-de-sucy-en-brie']) {
   await rm(`dist/${directory}`, {recursive:true, force:true});
 }
 await mkdir('dist', {recursive:true});
@@ -15,7 +16,7 @@ await writeFile('dist/styles.css', await readFile('src/styles.css'));
 await writeFile('dist/site.js', await readFile('src/site.js'));
 const header = homeSource.match(/<header class="site-header">[\s\S]*?<\/header>/)[0]
   .replace('<nav aria-label="Main navigation">', '<nav aria-label="Main navigation">')
-  + `<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden><a href="/collection/">The collection</a><a href="/prints/">Framed prints</a><a href="/about/">Meet Fadist</a><a href="/exhibitions/">Exhibitions</a><a href="/custom-portrait/">Custom portrait</a><a href="/journal/">Journal</a><a href="/contact/">Contact</a></nav>`;
+  + `<nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden><a href="/collection/">The collection</a><a href="/prints/">Framed prints</a><a href="/about/">Meet Fadist</a><a href="/exhibitions/">Exhibitions</a><a href="/music/">Music</a><a href="/custom-portrait/">Custom portrait</a><a href="/journal/">Journal</a><a href="/contact/">Contact</a></nav>`;
 const footer = homeSource.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pathFor = p => `/produit/${p.slug}/`;
@@ -170,7 +171,8 @@ for (const p of products) {
   await save(`${pathFor(p)}index.html`, layout(`${p.name}, ${kind.short} by Rémi Aldeguer`, `${summary} Ask the artist about this work.`, main, pathFor(p), { pageType:'ItemPage', ogType:'article', ogTitle:p.name, image:{ src:p.image, alt:`${p.name}, ${kind.short} by Rémi Aldeguer` }, breadcrumb:[['Home','/'], [p.type === 'Framed print' ? 'Framed prints' : 'The collection', back], [p.name, pathFor(p)]], mainEntity:artwork }));
 }
 
-const about = `<section class="page-intro wrap"><p class="eyebrow">THE ARTIST BEHIND ART FADIST</p><h1>Meet Fadist.</h1></section><section class="about-layout wrap"><img class="about-portrait" src="/assets/artist.jpg" width="1080" height="720" alt="Rémi Aldeguer painting" fetchpriority="high"><div class="prose"><h2>Greetings,<br>fellow creature lovers.</h2><p>I’m Rémi Aldeguer, the artist behind Art Fadist. I’m fascinated by human nature and its intricacies.</p><p>My work aims to capture the essence of a movement, the furtive impulse of an individual’s soul, and freeze it as a cubist creature: a condensed emotional snapshot.</p><p>This palette of emotions, usually fragmented in its manifestation, is revealed in its totality, offering a unique contemplative beauty.</p><a class="text-link" href="/collection/">Explore my creatures</a></div></section><section class="about-notes wrap"><div><p class="eyebrow">MADE FOR YOU</p><h2>Your own creature.</h2><p>I also make custom creature portraits and canvases based on your ideas.</p><a class="text-link" href="/custom-portrait/">Ask for a custom portrait</a></div><div><p class="eyebrow">FADIST, IN MUSIC</p><h2>Another way to feel.</h2><p>Discover the music of Fadist.</p><a class="text-link" href="https://open.spotify.com/artist/4WyzSCRjXfXwgNqwMCyc4y" target="_blank" rel="noopener noreferrer">Listen on Spotify</a><a class="text-link music-link" href="https://soundcloud.com/thefadist" target="_blank" rel="noopener noreferrer">Listen on SoundCloud</a></div></section>`;
+const musicCovers = () => `<div class="music-covers">${music.releases.map(r => `<a href="/music/#${r.slug}" aria-label="${escape(r.title)}, ${r.kind} from ${r.year}"><img src="${r.cover}" alt="" width="${imageSize(r.cover).width}" height="${imageSize(r.cover).height}" loading="lazy" decoding="async"></a>`).join('')}</div>`;
+const about = `<section class="page-intro wrap"><p class="eyebrow">THE ARTIST BEHIND ART FADIST</p><h1>Meet Fadist.</h1></section><section class="about-layout wrap"><img class="about-portrait" src="/assets/artist.jpg" width="1080" height="720" alt="Rémi Aldeguer painting" fetchpriority="high"><div class="prose"><h2>Greetings,<br>fellow creature lovers.</h2><p>I’m Rémi Aldeguer, the artist behind Art Fadist. I’m fascinated by human nature and its intricacies.</p><p>My work aims to capture the essence of a movement, the furtive impulse of an individual’s soul, and freeze it as a cubist creature: a condensed emotional snapshot.</p><p>This palette of emotions, usually fragmented in its manifestation, is revealed in its totality, offering a unique contemplative beauty.</p><a class="text-link" href="/collection/">Explore my creatures</a></div></section><section class="about-notes wrap"><div><p class="eyebrow">MADE FOR YOU</p><h2>Your own creature.</h2><p>I also make custom creature portraits and canvases based on your ideas.</p><a class="text-link" href="/custom-portrait/">Ask for a custom portrait</a></div><div class="music-note"><p class="eyebrow">FADIST, IN MUSIC</p><h2>Another way to feel.</h2><p>As The Fadist, I also make music: an EP and two singles, each with its own cover world.</p>${musicCovers()}<a class="text-link" href="/music/">Enter the music</a><a class="text-link music-link" href="${SPOTIFY}" target="_blank" rel="noopener noreferrer">Listen on Spotify</a></div></section>`;
 await save('/about/index.html', layout('Meet Fadist, the painter Rémi Aldeguer', 'Meet Rémi Aldeguer, the painter behind the cubist creatures of Art Fadist: his work, his exhibitions in Paris and Sucy-en-Brie, and his music as Fadist.', about + exhibitionTeaser(), '/about/', { pageType:'ProfilePage', ogType:'profile', ogTitle:'Meet Fadist', image:{ src:'/assets/artist.jpg', alt:'Rémi Aldeguer painting' }, breadcrumb:[['Home','/'], ['Meet Fadist','/about/']], mainEntity:{'@id':ARTIST_ID} }));
 
 function contactForm(portrait = false) {
@@ -230,6 +232,43 @@ const exhibitionCards = exhibitions.map(e => {
 const firstYear = exhibitions.map(e => e.startDate.slice(0, 4)).sort()[0];
 await save('/exhibitions/index.html', layout('Exhibitions of the painter Rémi Aldeguer', `Exhibitions of Rémi Aldeguer (Art Fadist) since ${firstYear}: Fadist in Wonderland at Galerie Azote, the Cercle des Artistes de Paris at the Parc Floral, La Gouttière in Paris and the pop-up galleries of Sucy-en-Brie.`, `<section class="page-intro wrap"><p class="eyebrow">ON THE WALLS</p><h1 class="h1-fit">Exhibitions.</h1><p>Where the creatures have met the public,<br>from Sucy-en-Brie to Paris.</p></section><section class="exhibitions-list wrap">${exhibitionCards}</section>`, '/exhibitions/', { pageType:'CollectionPage', ogTitle:'Exhibitions of Art Fadist', image:{ src:exhibitions[0].image, alt:exhibitions[0].imageAlt }, breadcrumb:[['Home','/'], ['Exhibitions','/exhibitions/']], mainEntity:{ '@type':'ItemList', name:'Exhibitions of Rémi Aldeguer', numberOfItems:exhibitions.length, itemListElement:exhibitions.map((e, i) => ({ '@type':'ListItem', position:i + 1, item:exhibitionEvent(e) })) } }));
 
+// Music as The Fadist (data/music.json): releases checked on Spotify, earlier tracks on SoundCloud.
+// The page borrows the art direction of the record covers: engraved hearts, ink veins, sage paper, typewriter labels.
+const MUSIC_ID = `${SITE}/#the-fadist`;
+const MUSIC_FONTS = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Courier+Prime:wght@400;700&display=swap';
+const musicGroup = { '@type':'MusicGroup', '@id':MUSIC_ID, name:music.artistName, url:abs('/music/'), founder:{'@id':ARTIST_ID}, member:{'@id':ARTIST_ID}, sameAs:Object.values(music.links) };
+const spotifyAlbum = r => `https://open.spotify.com/album/${r.spotifyId}`;
+const isoDuration = d => { const [m, s] = d.split(':').map(Number); return `PT${m}M${s}S`; };
+const vein = name => `<svg class="vein vein--${name}" viewBox="0 0 200 200" aria-hidden="true"><path d="M8 196C30 160 52 138 78 112c18-18 32-42 40-72"/><path d="M78 112c22 0 46-8 72-4 16 2 28-8 40-12M52 138c-8-20-22-30-38-38M110 70c-14-8-24-22-28-40"/><path d="M150 108c8 12 20 18 34 20M118 40c6-12 16-20 28-26M118 40c-6-10-8-20-6-32M124 105c4-14 14-22 26-28M30 108c-2-12-10-20-20-24M96 62c-12 2-22-2-30-10"/></svg>`;
+function musicAlbum(r) {
+  return { '@type':'MusicAlbum', '@id':abs(`/music/#${r.slug}`), name:r.title, url:spotifyAlbum(r), datePublished:String(r.year), albumReleaseType:`https://schema.org/${r.kind === 'EP' ? 'EPRelease' : 'SingleRelease'}`, albumProductionType:'https://schema.org/StudioAlbum', numTracks:r.tracks.length, image:abs(r.cover), byArtist:{'@id':MUSIC_ID}, creditText:r.credits,
+    track:r.tracks.map((t, i) => ({ '@type':'MusicRecording', position:i + 1, name:t.title, duration:isoDuration(t.duration), byArtist:{'@id':MUSIC_ID} })) };
+}
+const releaseCards = music.releases.map((r, index) => {
+  const box = imageSize(r.cover);
+  const tracks = r.tracks.map(t => `<li><span class="track-title">${escape(t.title)}${t.with ? ` <small>with ${escape(t.with)}</small>` : ''}</span><span class="track-time">${t.duration}</span></li>`).join('');
+  const links = [
+    `<a class="button" href="${spotifyAlbum(r)}" target="_blank" rel="noopener noreferrer" data-spotify-embed="${r.spotifyId}" data-tracks="${r.tracks.length}" data-title="${escape(r.title)}" aria-controls="player-${r.slug}">Play here <span aria-hidden="true">▶</span></a>`,
+    `<a class="text-link" href="${spotifyAlbum(r)}" target="_blank" rel="noopener noreferrer">Open in Spotify</a>`,
+    r.soundcloudUrl ? `<a class="text-link" href="${r.soundcloudUrl}" target="_blank" rel="noopener noreferrer">SoundCloud</a>` : ''
+  ].join('');
+  return `<article class="release" id="${r.slug}" style="--accent:${r.accent}"><div class="sleeve"><span class="vinyl" aria-hidden="true"></span><img src="${r.cover}" alt="${escape(r.coverAlt)}" width="${box.width}" height="${box.height}" ${index ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'}></div><div class="release-copy"><p class="mono-tag">${r.year} · ${r.kind}</p><h2>${escape(r.title)}</h2><p class="release-credits">${escape(r.credits)}</p><ol class="tracklist">${tracks}</ol><div class="release-actions">${links}</div><div class="release-player" id="player-${r.slug}" hidden></div></div></article>`;
+}).join('');
+const releaseCount = (() => {
+  const eps = music.releases.filter(r => r.kind === 'EP').length, singles = music.releases.filter(r => r.kind !== 'EP').length;
+  const word = (n, one, many) => `${['no', 'one', 'two', 'three', 'four', 'five', 'six'][n] || n} ${n === 1 ? one : many}`;
+  return `${word(eps, 'EP', 'EPs')} and ${word(singles, 'single', 'singles')}`;
+})();
+const vaultItems = music.vault.map((t, i) => `<li><a href="${t.url}" target="_blank" rel="noopener noreferrer"><span class="vault-no">${String(i + 1).padStart(2, '0')}</span><span class="vault-title">${escape(t.title)}</span><span class="vault-year">${t.year}</span></a></li>`).join('');
+const platforms = [['Spotify', music.links.spotify], ['SoundCloud', music.links.soundcloud], ['Bandcamp', music.links.bandcamp], ['YouTube', music.links.youtube]].map(([label, url]) => `<a class="platform" href="${url}" target="_blank" rel="noopener noreferrer me">${label}</a>`).join('');
+const firstMusicYear = Math.min(...music.releases.map(r => r.year));
+const musicPage = `<section class="page-intro wrap music-intro"><p class="eyebrow">FADIST, IN MUSIC</p><h1 class="h1-fit">The Fadist.</h1><p>Before the creatures had faces, they had a pulse. Rémi Aldeguer also makes music as The Fadist: ${releaseCount} since ${firstMusicYear}, each with its own cover world.</p></section>`
+  + `<figure class="music-banner wrap"><img src="/assets/music/hearts.jpg" alt="Three anatomical hearts drawn in black ink on a green ground, the emblem of The Fadist's music" width="${imageSize('/assets/music/hearts.jpg').width}" height="${imageSize('/assets/music/hearts.jpg').height}" fetchpriority="high"><figcaption><span>It lives.</span></figcaption></figure>`
+  + `<section class="music-band" aria-labelledby="releases-title">${vein('a')}${vein('b')}<div class="wrap"><div class="band-heading"><p class="mono-tag">Side A</p><h2 id="releases-title" class="band-title">Releases</h2></div><div class="releases">${releaseCards}</div><p class="player-note">“Play here” loads the Spotify player on this page. Nothing is loaded from Spotify until you press it.</p></div></section>`
+  + `<section class="music-vault wrap"><div class="vault-copy"><p class="mono-tag">Side B</p><h2>From the vault.</h2><p>Earlier pieces, left on SoundCloud as they were recorded.</p><a class="text-link" href="${music.links.soundcloud}" target="_blank" rel="noopener noreferrer">All tracks on SoundCloud</a></div><ol class="vault-list">${vaultItems}</ol></section>`
+  + `<section class="music-platforms wrap"><p class="mono-tag">Listen everywhere</p><div class="platforms">${platforms}</div><a class="text-link" href="/collection/">Back to the paintings</a></section>`;
+await save('/music/index.html', layout('Music by The Fadist, Rémi Aldeguer', `The music of Rémi Aldeguer as The Fadist: the Inner Compass EP (2021) and the singles Time with Fay (2022) and Modern Shift with Robocoste (2020), with covers, tracklists and links to listen.`, musicPage, '/music/', { pageType:'CollectionPage', ogTitle:'The Fadist, in music', image:{ src:'/assets/music/inner-compass.jpg', alt:music.releases.find(r => r.slug === 'inner-compass').coverAlt }, breadcrumb:[['Home','/'], ['Music','/music/']], mainEntity:{ '@type':'ItemList', name:'Releases by The Fadist', numberOfItems:music.releases.length, itemListElement:music.releases.map((r, i) => ({ '@type':'ListItem', position:i + 1, item:musicAlbum(r) })) }, schema:[musicGroup], extra:`<link rel="stylesheet" href="${MUSIC_FONTS}">` }));
+
 // Former WordPress addresses: permanent redirects served by Cloudflare (dist/_redirects).
 const redirects = { '/about-me/':'/about/', '/get-your-custom-creature-portrait/':'/custom-portrait/', '/blog/':'/journal/', '/exposition-a-la-galerie-ephemere-de-sucy-en-brie/':articlePath, '/boutique/':'/collection/', '/shop/':'/collection/', '/categorie-produit/prints/':'/prints/' };
 await save('/_redirects', Object.entries(redirects).flatMap(([from, to]) => [`${from} ${to} 301`, `${from.slice(0, -1)} ${to} 301`]).join('\n') + '\n');
@@ -243,7 +282,7 @@ await save('/_headers', [
 const SITE_UPDATED = catalogue.instagramImportedAt || catalogue.importedAt;
 const pages = [
   ['/', SITE_UPDATED, featured.map(p => p.image)], ['/collection/', SITE_UPDATED], ['/prints/', catalogue.importedAt], ['/about/', SITE_UPDATED, ['/assets/artist.jpg']],
-  ['/exhibitions/', SITE_UPDATED, exhibitions.map(e => e.image)], ['/contact/', SITE_UPDATED], ['/custom-portrait/', SITE_UPDATED, ['/assets/custom-portrait.jpg']],
+  ['/exhibitions/', SITE_UPDATED, exhibitions.map(e => e.image)], ['/music/', music.checkedAt, music.releases.map(r => r.cover)], ['/contact/', SITE_UPDATED], ['/custom-portrait/', SITE_UPDATED, ['/assets/custom-portrait.jpg']],
   ['/journal/', SITE_UPDATED], [articlePath, catalogue.importedAt, ['/assets/exhibition.jpg']],
   ...categories.filter(c => c[0] !== 'all' && c[0] !== 'prints').map(([slug]) => [`/categorie-produit/${slug}/`, SITE_UPDATED]),
   ...products.map(p => [pathFor(p), p.source === 'instagram' ? catalogue.instagramImportedAt : catalogue.importedAt, [p.image]])
@@ -262,7 +301,7 @@ const llms = [
   '- Artist: Rémi Aldeguer, known as Fadist.',
   `- Contact: contact.thefadist@gmail.com, or the form at ${abs('/contact/')}.`,
   `- Instagram: ${INSTAGRAM}`,
-  `- Music as Fadist: ${SPOTIFY} and ${SOUNDCLOUD}`,
+  `- Music as The Fadist: ${abs('/music/')}, ${SPOTIFY} and ${SOUNDCLOUD}`,
   `- Exhibited since ${firstYear} in Paris and Sucy-en-Brie, including Fadist in Wonderland at Galerie Azote (Paris, 2023) and the Cercle des Artistes de Paris at the Parc Floral (2024).`, '',
   '## Gallery',
   `- [The collection](${abs('/collection/')}): all ${products.length} works.`,
@@ -273,7 +312,9 @@ const llms = [
   '## The artist',
   `- [Meet Fadist](${abs('/about/')}): who Rémi Aldeguer is and what he paints.`,
   `- [Exhibitions](${abs('/exhibitions/')}): every exhibition, with dates and places.`,
-  ...exhibitions.map(e => `  - ${e.name}: ${exhibitionDates(e)}, ${exhibitionPlace(e)}.`), '',
+  ...exhibitions.map(e => `  - ${e.name}: ${exhibitionDates(e)}, ${exhibitionPlace(e)}.`),
+  `- [Music](${abs('/music/')}): releases of Rémi Aldeguer as The Fadist.`,
+  ...music.releases.map(r => `  - ${r.title} (${r.kind}, ${r.year}), ${r.credits}: ${r.tracks.map(t => t.title).join(', ')}.`), '',
   '## Commissions and contact',
   `- [Custom creature portrait](${abs('/custom-portrait/')}): a personalized creature, abstract or realistic portrait.`,
   `- [Contact](${abs('/contact/')}): questions about a work, exhibitions or collaborations.`, '',

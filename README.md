@@ -35,6 +35,7 @@ Ouvrir `http://127.0.0.1:4173/`. Ce serveur ne sert que les fichiers statiques :
 - `src/site.js` : menu mobile, effets, envoi des formulaires.
 - `data/catalogue.json` : catalogue vérifié, prix, disponibilité et liens d’achat.
 - `data/exhibitions.json` : expositions, relevées dans les publications Instagram de l’artiste.
+- `data/music.json` : sorties musicales de The Fadist (Spotify) et titres plus anciens (SoundCloud).
 - `worker/index.mjs` : Worker Cloudflare, seul code serveur : reçoit `/api/contact` et envoie l’e-mail via Resend. Tout le reste est servi en statique.
 - `scripts/thumbs.sh` : vignettes 640 px des œuvres (macOS), à relancer après l’ajout d’une image.
 - `scripts/build.mjs` : génération des pages du catalogue, des fiches et des pages éditoriales.
@@ -73,6 +74,8 @@ Mise en service :
 ## Expositions
 
 La page `/exhibitions/` et l’encart de « Meet Fadist » viennent de `data/exhibitions.json`, relevé le 9 décembre 2026 dans les publications Instagram : La Gouttière (Paris, depuis le 14 mai 2026), Cercle des Artistes de Paris au Parc Floral (2024), La Boutique Éphémère à Sucy-en-Brie (2024), Fadist in Wonderland à la Galerie Azote (2023), Art & Jardin au 12 à Sucy-en-Brie (2023) et la première exposition du 12 (décembre 2022, année déduite de la chronologie du compte). Les images sont les affiches et photos publiées par l’artiste. Pour ajouter une exposition : une entrée dans le fichier, l’image dans `dist/assets/exhibitions/`, puis `npm run build`.
+
+La page `/music/` vient de `data/music.json`, relevé le 9 décembre 2026 sur Spotify (Time, 2022 ; Inner Compass, 2021 ; Modern Shift, 2020) et SoundCloud (titres de 2021). Sa direction artistique reprend celle des pochettes : vert sauge et papier clair d’Inner Compass, cœurs gravés à l’encre, grain, étiquettes à la machine à écrire, capitales fines très espacées. Les pochettes sont dans `dist/assets/music/`. Le lecteur Spotify n’est chargé qu’au clic sur « Play here ». Pour ajouter une sortie : une entrée dans le fichier, la pochette dans `dist/assets/music/`, puis `npm run build`.
 
 ## Mise en ligne et passage sur art-fadist.com
 
