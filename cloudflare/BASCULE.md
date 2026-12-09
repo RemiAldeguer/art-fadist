@@ -78,6 +78,9 @@ Puis envoyer et recevoir un e-mail de test sur l’adresse du domaine.
 - Réactiver DNSSEC dans Cloudflare (DNS > Settings > Enable DNSSEC), puis coller l’enregistrement DS fourni dans OVH > DNSSEC.
 - Quand tout fonctionne, supprimer les TXT `_openai-site-verification` et `_cf-custom-hostname` (et leurs versions `www`), puis retirer le domaine dans Sites.
 
+
+**Fait le 9 décembre 2026 vers 20 h.** DNSSEC activé dans Cloudflare (clé KSK 2371, algorithme 13) et déclaré chez OVH (Key Tag 2371, Flag 257, Algorithme 13, clé publique). Les quatre TXT de l’ancien hébergeur (`_openai-site-verification`, `_cf-custom-hostname`, avec leurs variantes `www`) sont supprimés. art-fadist.com est vérifié dans Resend : expéditeur `website@art-fadist.com`, destinataire `contact.thefadist@gmail.com` (secret `CONTACT_TO`). Reste à résilier l’ancien hébergement Sites côté OVH ou ChatGPT.
+
 ## Retour arrière
 
 Jusqu’à l’étape 5, il suffit de remettre `dns108.ovh.net` et `ns108.ovh.net` chez OVH. La zone OVH n’a pas été modifiée.

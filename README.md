@@ -58,8 +58,8 @@ Mise en service :
 
 1. Créer un compte Resend et une clé API (droit « Sending access »).
 2. Enregistrer la clé comme secret du Worker, sans jamais l’écrire dans un fichier : `npx wrangler secret put RESEND_API_KEY`.
-3. Enregistrer le destinataire comme secret : `npx wrangler secret put CONTACT_TO`. Tant que le domaine n’est pas vérifié chez Resend, l’expéditeur `onboarding@resend.dev` ne livre qu’à l’adresse du compte Resend : `CONTACT_TO` est donc cette adresse. Elle reste hors du dépôt, qui est public.
-4. Après la bascule DNS (`cloudflare/BASCULE.md`), vérifier `art-fadist.com` dans Resend (enregistrements DKIM, SPF et MX du sous-domaine d’envoi, à ajouter dans Cloudflare sans toucher aux MX OVH du domaine), puis mettre `CONTACT_FROM` à une adresse du domaine, par exemple `Art Fadist website <site@art-fadist.com>`, et redéployer.
+3. Enregistrer le destinataire comme secret : `npx wrangler secret put CONTACT_TO`. L’adresse reste hors du dépôt, qui est public.
+4. `art-fadist.com` est vérifié dans Resend depuis le 9 décembre 2026 (région Irlande). Les enregistrements ajoutés dans Cloudflare : TXT `resend._domainkey` (DKIM), CNAME `send` et `rsend` (envoi), TXT `_dmarc` en `p=none`. Les MX OVH du domaine ne sont pas touchés. L’expéditeur est `website@art-fadist.com` (`CONTACT_FROM` dans `wrangler.jsonc`).
 
 ## Référencement (SEO et GEO)
 

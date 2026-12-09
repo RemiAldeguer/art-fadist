@@ -14,9 +14,8 @@
 	},
 	"workers_dev": true,
 	"vars": {
-		// Sender shown in the mailbox. onboarding@resend.dev only delivers to the Resend account owner;
-		// switch to an @art-fadist.com address once the domain is verified in Resend.
-		"CONTACT_FROM": "Art Fadist website <onboarding@resend.dev>"
+		// Sender shown in the mailbox. art-fadist.com is verified in Resend (region eu-west-1).
+		"CONTACT_FROM": "Art Fadist website <website@art-fadist.com>"
 	},
 	// Secrets, never committed (npx wrangler secret put NAME):
 	//   RESEND_API_KEY  the Resend key named "art-fadist" (sending access only)
