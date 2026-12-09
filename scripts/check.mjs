@@ -33,9 +33,23 @@ for(const file of files.filter(f=>f.endsWith('.html'))) {
     links++;
   }
   for (const img of html.matchAll(/<img\b([^>]+)>/g)) assert(/\balt="/.test(img[1]),`Missing image alt ${file}`);
-  const schema=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  if(schema) JSON.parse(schema[1]);
+  const nodes=jsonLd(html);
+  const isRedirectStub=/http-equiv="refresh"/.test(html);
+  if(!isRedirectStub) {
+    // SEO / GEO basics on every page.
+    assert(/<meta name="description" content="[^"]{50,}"/.test(html),`Missing or short meta description ${file}`);
+    assert(/<meta property="og:image" content="https:\/\/art-fadist\.com\/[^"]+"/.test(html),`Missing og:image ${file}`);
+    assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,`Expected exactly one h1 in ${file}`);
+    assert(!html.includes('—'),`Em dash in ${file}`);
+    assert(nodes.some(n=>n['@type']==='Person' && n.name==='Rémi Aldeguer'),`Missing artist entity ${file}`);
+    if(file!=='dist/404.html') assert(/<link rel="canonical" href="https:\/\/art-fadist\.com\/[^"]*">/.test(html),`Missing canonical ${file}`);
+    else assert(html.includes('<meta name="robots" content="noindex">'),'404 page must not be indexed');
+  }
 }
+function jsonLd(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{ const data=JSON.parse(m[1]); return data['@graph']||[data]; });
+}
+const findDeep=(nodes,type)=>{ for(const n of nodes){ if(n&&typeof n==='object'){ if(n['@type']===type) return n; const hit=findDeep(Object.values(n),type); if(hit) return hit; } } };
 for(const p of catalogue.products) {
   await access(`dist${p.image}`).catch(()=>assert.fail(`Missing image for ${p.slug}`));
   if(p.source==='instagram') {
@@ -54,8 +68,25 @@ for(const p of catalogue.products) {
   assert.equal(email.protocol,'mailto:');
   assert.equal(email.pathname,'contact.thefadist@gmail.com');
   assert.equal(email.searchParams.get('subject'),`Question about ${p.name}`);
-  const artwork=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  assert.equal(artwork['@type'],'VisualArtwork');
+  const artwork=findDeep(jsonLd(html),'VisualArtwork');
+  assert(artwork && artwork.name===p.name,`Missing VisualArtwork for ${p.slug}`);
+  assert(findDeep(jsonLd(html),'BreadcrumbList'),`Missing breadcrumb for ${p.slug}`);
   assert(!('offers' in artwork),`Gallery still publishes purchase offers for ${p.slug}`);
 }
+// Exhibitions, crawler files and redirects.
+const {exhibitions}=JSON.parse(await readFile('data/exhibitions.json','utf8'));
+const exhibitionsHtml=await readFile('dist/exhibitions/index.html','utf8');
+for(const e of exhibitions) {
+  assert(exhibitionsHtml.includes(`id="${e.slug}"`),`Exhibition missing from the page: ${e.slug}`);
+  await access(`dist${e.image}`).catch(()=>assert.fail(`Missing exhibition image ${e.image}`));
+}
+assert.equal(jsonLd(exhibitionsHtml).flatMap(n=>n.mainEntity?.itemListElement||[]).filter(i=>i.item?.['@type']==='ExhibitionEvent').length,exhibitions.length,'Exhibition events in structured data');
+const llms=await readFile('dist/llms.txt','utf8');
+assert(llms.startsWith('# Art Fadist\n') && catalogue.products.every(p=>llms.includes(`/produit/${p.slug}/`)),'llms.txt must list every work');
+const robots=await readFile('dist/robots.txt','utf8');
+assert(robots.includes('Disallow: /api/') && robots.includes('Sitemap: https://art-fadist.com/sitemap.xml'),'robots.txt');
+const sitemap=await readFile('dist/sitemap.xml','utf8');
+for(const p of catalogue.products) assert(sitemap.includes(`https://art-fadist.com/produit/${p.slug}/</loc><lastmod>`),`Sitemap entry ${p.slug}`);
+const redirects=await readFile('dist/_redirects','utf8');
+for(const line of redirects.trim().split('\n')) { const [,to,code]=line.split(' '); assert.equal(code,'301'); await access(resolve('dist','.'+to+'index.html')).catch(()=>assert.fail(`Redirect to a missing page: ${line}`)); }
 console.log(`Validated ${files.filter(f=>f.endsWith('.html')).length} pages, ${links} local links, all ${catalogue.products.length} product records and sold-out states.`);

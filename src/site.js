@@ -26,13 +26,14 @@ if (menuButton && menu) {
   mobileMedia.addEventListener('change', event => { if (!event.matches) closeMenu(); });
 }
 
-/* Email draft forms */
+/* Contact forms: sent by the site (Resend); an email draft is the fallback when sending is unavailable */
 const form = document.querySelector('[data-email-form]');
 if (form) {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    const data = new FormData(form);
+  const status = document.getElementById('form-status');
+  const button = form.querySelector('button[type="submit"]');
+  const shownAt = Date.now();
+  const say = (text, fallback = false) => { status.textContent = text; status.classList.toggle('is-fallback', fallback); };
+  const openDraft = data => {
     const subject = form.dataset.emailForm === 'portrait' ? 'Custom portrait request for Art Fadist' : 'Hello Art Fadist';
     const lines = [
       `Name: ${data.get('name')}`,
@@ -40,9 +41,35 @@ if (form) {
       ...(data.has('portraitType') ? [`Portrait: ${data.get('portraitType')}`, `Gift: ${data.get('gift') === 'yes' ? 'Yes' : 'No'}`] : []),
       '', String(data.get('message') || '')
     ];
-    const href = `mailto:contact.thefadist@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    window.location.href = href;
-    document.getElementById('form-status').textContent = 'Your email draft is ready. Send it from your email app to complete your request. If it did not open, email contact.thefadist@gmail.com directly.';
+    window.location.href = `mailto:contact.thefadist@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    say('Your message could not be sent from this page, so an email draft was opened instead. Send it from your email app, or write to contact.thefadist@gmail.com.', true);
+  };
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!form.reportValidity() || button.disabled) return;
+    const data = new FormData(form);
+    button.disabled = true;
+    say('Sending your message…');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form: form.dataset.emailForm,
+          name: data.get('name'), email: data.get('email'), message: data.get('message'),
+          ...(data.has('portraitType') ? { portraitType: data.get('portraitType'), gift: data.get('gift') === 'yes' } : {}),
+          website: data.get('website'), elapsed: Date.now() - shownAt
+        })
+      });
+      const result = await response.json().catch(() => null);
+      if (response.status === 400) say('Please check your name, email and message, then try again.', true);
+      else if (response.ok && result?.ok) { form.reset(); say('Thank you, your message is on its way. I will answer by email.'); }
+      else openDraft(data);
+    } catch {
+      openDraft(data);
+    } finally {
+      button.disabled = false;
+    }
   });
 }
 

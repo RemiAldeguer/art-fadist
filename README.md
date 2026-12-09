@@ -26,12 +26,17 @@ npm run check
 npm run dev
 ```
 
-Ouvrir `http://127.0.0.1:4173/`. Le dossier `dist/` peut être hébergé comme un site statique.
+Ouvrir `http://127.0.0.1:4173/`. Ce serveur ne sert que les fichiers statiques : les formulaires y retombent sur un brouillon d’e-mail. Pour tester l’envoi, lancer le Worker en local avec `npx wrangler dev` (Node 22 ou plus récent).
+
+`npm run check` valide les pages, le référencement de base, les expositions, les redirections, puis le Worker des formulaires avec un faux Resend (aucun e-mail envoyé).
 
 - `src/home.html` : modèle de l’accueil, en-tête et pied de page partagés.
 - `src/styles.css` : identité et mise en page responsive.
-- `src/site.js` : menu mobile et préparation des e-mails.
+- `src/site.js` : menu mobile, effets, envoi des formulaires.
 - `data/catalogue.json` : catalogue vérifié, prix, disponibilité et liens d’achat.
+- `data/exhibitions.json` : expositions, relevées dans les publications Instagram de l’artiste.
+- `worker/index.mjs` : Worker Cloudflare, seul code serveur : reçoit `/api/contact` et envoie l’e-mail via Resend. Tout le reste est servi en statique.
+- `scripts/thumbs.sh` : vignettes 640 px des œuvres (macOS), à relancer après l’ajout d’une image.
 - `scripts/build.mjs` : génération des pages du catalogue, des fiches et des pages éditoriales.
 - `dist/assets/` : images optimisées appartenant à l’artiste.
 
@@ -43,7 +48,31 @@ Mise à jour du **9 décembre 2026** depuis le compte Instagram de l’artiste (
 
 Les textes de remplissage des anciennes fiches ont été retirés ; la description incohérente de Beating dots a été omise. Les dimensions de neuf toiles proviennent des fichiers de l’artiste ou d’une description publique vérifiée. Les tirages indiquent uniquement la dimension du cadre vérifiée (30 × 40 cm).
 
-Les formulaires ouvrent un brouillon dans l’application e-mail du visiteur : ils n’envoient ni ne stockent de messages sur un serveur. Le libellé et les instructions rendent ce comportement explicite.
+## Formulaires de contact (Resend)
+
+Les formulaires Contact et Custom portrait envoient le message à l’artiste via [Resend](https://resend.com), depuis le Worker (`worker/index.mjs`). Rien n’est stocké. L’e-mail arrive sur `CONTACT_TO` avec l’adresse du visiteur en « Répondre à » : répondre depuis la boîte de réception répond directement au visiteur.
+
+Protections : origine vérifiée, JSON uniquement, taille limitée, champs validés, champ piège invisible et délai minimal de saisie contre les robots. Les journaux ne contiennent que le code d’erreur de Resend, jamais le message. Si l’envoi échoue ou n’est pas configuré, la page ouvre un brouillon d’e-mail, comme avant.
+
+Mise en service :
+
+1. Créer un compte Resend et une clé API (droit « Sending access »).
+2. Enregistrer la clé comme secret du Worker, sans jamais l’écrire dans un fichier : `npx wrangler secret put RESEND_API_KEY`.
+3. Tant que le domaine n’est pas vérifié chez Resend, l’expéditeur `onboarding@resend.dev` ne livre qu’à l’adresse du compte Resend : créer le compte Resend avec `contact.thefadist@gmail.com`, ou changer `CONTACT_TO` dans `wrangler.jsonc`.
+4. Après la bascule DNS (`cloudflare/BASCULE.md`), vérifier `art-fadist.com` dans Resend (enregistrements DKIM, SPF et MX du sous-domaine d’envoi, à ajouter dans Cloudflare sans toucher aux MX OVH du domaine), puis mettre `CONTACT_FROM` à une adresse du domaine, par exemple `Art Fadist website <site@art-fadist.com>`, et redéployer.
+
+## Référencement (SEO et GEO)
+
+- Chaque page a un titre et une description uniques, une URL canonique sur `https://art-fadist.com`, les balises Open Graph et Twitter (image de l’œuvre, dimensions réelles) et un seul `h1`.
+- Données structurées schema.org en un graphe par page : l’artiste (`Person`, avec Instagram, Spotify et SoundCloud), le site (`WebSite`), la page (`ItemPage`, `CollectionPage`, `ProfilePage`, `ContactPage`), le fil d’Ariane, chaque œuvre (`VisualArtwork`, sans offre de vente), le portrait sur commande (`Service`) et chaque exposition (`ExhibitionEvent`).
+- Chaque fiche d’œuvre porte un paragraphe factuel généré depuis le catalogue (technique, dimensions, collection), facile à citer pour un moteur ou un assistant.
+- `llms.txt` résume le site pour les modèles de langage ; `robots.txt` accueille explicitement les robots d’IA (GPTBot, ClaudeBot, PerplexityBot, etc.) et ferme seulement `/api/`.
+- `sitemap.xml` avec dates et images ; les anciennes adresses WordPress redirigent en 301 (`dist/_redirects`) ; cache d’une semaine sur les images et en-têtes de sécurité (`dist/_headers`).
+- Performance : vignettes 640 px dans les grilles (environ 4 fois plus légères), dimensions d’image réelles, polices chargées en parallèle depuis le `<head>`.
+
+## Expositions
+
+La page `/exhibitions/` et l’encart de « Meet Fadist » viennent de `data/exhibitions.json`, relevé le 9 décembre 2026 dans les publications Instagram : La Gouttière (Paris, depuis le 14 mai 2026), Cercle des Artistes de Paris au Parc Floral (2024), La Boutique Éphémère à Sucy-en-Brie (2024), Fadist in Wonderland à la Galerie Azote (2023), Art & Jardin au 12 à Sucy-en-Brie (2023) et la première exposition du 12 (décembre 2022, année déduite de la chronologie du compte). Les images sont les affiches et photos publiées par l’artiste. Pour ajouter une exposition : une entrée dans le fichier, l’image dans `dist/assets/exhibitions/`, puis `npm run build`.
 
 ## Mise en ligne et passage sur art-fadist.com
 

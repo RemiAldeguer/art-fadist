@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Grenze+Gotisch:wght@700;900&family=Syne:wght@600;700;800&display=swap');
+/* Fonts are linked from the page head (scripts/build.mjs) so they load in parallel. */
 
 /* Art Fadist — art direction drawn from Rémi's own work
    Ground: the black of his canvases. Colours: the blues, teal and moss greens of the
@@ -272,6 +272,8 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 .product-copy h1{font-size:clamp(44px,5.6vw,86px)}
 .availability.sold{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--sun);color:var(--ink);border:var(--stroke) solid var(--ink);font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg)}
 .product-description{color:var(--muted)}
+.product-summary{color:var(--muted);line-height:1.75}
+.instagram-link{display:inline-block;margin-top:20px}
 .product-facts{margin:34px 0;padding:8px 26px;border-radius:var(--radius);background:var(--panel);border:var(--stroke) solid var(--ink);box-shadow:8px 8px 0 var(--mint)}
 .product-facts>div{display:grid;grid-template-columns:1fr 1.6fr;gap:15px;padding:15px 0;border-bottom:2px dashed var(--line);font-size:15px}
 .product-facts>div:last-child{border-bottom:0}
@@ -304,6 +306,9 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 .form-note{margin:10px 0 22px}
 .form-status:empty{display:none}
 .form-status{color:var(--lime)}
+.form-status.is-fallback{color:var(--sun)}
+.contact-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-form button[disabled]{opacity:.6;cursor:progress}
 .direct-email a{text-decoration:underline;overflow-wrap:anywhere}
 .custom-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,7vw,100px);padding:10px 0 120px}
 .custom-layout>div>img{width:100%;object-fit:contain;border-radius:var(--radius);background:var(--space-2);border:4px solid var(--ink);box-shadow:12px 12px 0 var(--tangerine),12px 12px 0 4px var(--ink)}
@@ -313,6 +318,27 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 .journal-list h2{font-size:clamp(30px,3.4vw,48px);line-height:1.05;margin-bottom:18px}
 .journal-list h2 a:hover{color:var(--lime)}
 .journal-list p:not(.eyebrow){color:var(--muted)}
+.journal-more{margin-top:56px}
+.page-intro h1.h1-fit{font-size:min(clamp(52px,8vw,128px),8.3vw)}
+.exhibitions-list{display:grid;gap:clamp(56px,8vw,110px);padding:10px 0 130px}
+.exhibition{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,72px);align-items:center;scroll-margin-top:120px}
+.exhibition:nth-child(even) .exhibition-image{order:2}
+.exhibition-image img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:var(--space-2);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:12px 12px 0 var(--lilac),12px 12px 0 var(--stroke) var(--ink)}
+.exhibition:nth-child(3n+2) .exhibition-image img{box-shadow:12px 12px 0 var(--mint),12px 12px 0 var(--stroke) var(--ink)}
+.exhibition:nth-child(3n) .exhibition-image img{box-shadow:12px 12px 0 var(--tangerine),12px 12px 0 var(--stroke) var(--ink)}
+.exhibition h2{font-size:clamp(34px,4vw,60px);line-height:1;margin:0 0 20px}
+.exhibition-when{font-weight:700;margin:0 0 6px}
+.exhibition-where{color:var(--lime);margin:0 0 20px}
+.exhibition-summary,.exhibition-people{color:var(--muted);line-height:1.75;margin:0 0 12px}
+.exhibition-people a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+.exhibition-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:22px}
+.exhibition-teaser{padding:0 0 120px}
+.exhibition-mini{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.exhibition-mini a{display:flex;flex-direction:column;gap:8px;height:100%;padding:24px;border:var(--stroke) solid var(--ink);border-radius:20px;background:var(--panel);box-shadow:7px 7px 0 var(--sun),7px 7px 0 var(--stroke) var(--ink);transition:transform .3s var(--pop),box-shadow .3s var(--pop)}
+.exhibition-mini a:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--pink),10px 10px 0 var(--stroke) var(--ink)}
+.exhibition-mini .year{font-family:var(--display);font-weight:800;color:var(--sun);letter-spacing:.04em}
+.exhibition-mini strong{font-family:var(--display);font-size:21px;line-height:1.1}
+.exhibition-mini span:last-child{color:var(--muted);font-size:14px}
 .journal-image{display:block;border-radius:var(--radius);overflow:hidden;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--sky),12px 12px 0 4px var(--ink)}
 .journal-image img{width:100%;aspect-ratio:1.4;object-fit:cover;transition:transform .7s,filter .7s}
 .journal-image:hover img{transform:scale(1.05);filter:saturate(1.4)}
@@ -348,7 +374,8 @@ h2{font-size:clamp(40px,5.4vw,82px)}
   .works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .works-grid--stagger .work-card:nth-child(3n+2){transform:none}
   .works-grid--stagger .work-card:nth-child(even){transform:translateY(50px)}
-  .print-promo,.artist-section,.about-layout,.product-detail,.contact-layout,.custom-layout,.journal-list article{grid-template-columns:1fr}
+  .print-promo,.artist-section,.about-layout,.product-detail,.contact-layout,.custom-layout,.journal-list article,.exhibition{grid-template-columns:1fr}
+  .exhibition:nth-child(even) .exhibition-image{order:0}
   .product-image{position:static}
   .footer-top{grid-template-columns:1fr 1fr 1fr}
   .footer-wordmark{grid-column:1/-1}

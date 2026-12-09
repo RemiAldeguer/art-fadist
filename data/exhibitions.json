@@ -1,0 +1,132 @@
+{
+  "source": "https://www.instagram.com/art_fadist/",
+  "importedAt": "2026-12-09",
+  "exhibitions": [
+    {
+      "slug": "la-gouttiere",
+      "name": "Permanent exhibition at La Gouttière",
+      "kind": "Group exhibition",
+      "startDate": "2026-05-14",
+      "endDate": null,
+      "permanent": true,
+      "opening": "Opening on 14 May 2026 at 8 pm",
+      "venue": "La Gouttière",
+      "address": {
+        "streetAddress": "96 avenue Parmentier",
+        "postalCode": "75011",
+        "addressLocality": "Paris",
+        "addressCountry": "FR"
+      },
+      "with": [
+        "sacha_jankovic",
+        "anto_rb1"
+      ],
+      "summary": "A permanent group show where graffiti, abstraction and urban textures meet in a raw, graphic and lively dialogue.",
+      "image": "/assets/exhibitions/la-gouttiere.jpg",
+      "imageAlt": "Poster of the permanent exhibition at La Gouttière, Paris",
+      "instagramUrl": "https://www.instagram.com/art_fadist/p/DXzYPPADL9C/"
+    },
+    {
+      "slug": "cercle-des-artistes-de-paris-2024",
+      "name": "Cercle des Artistes de Paris",
+      "kind": "Group exhibition",
+      "startDate": "2024-04-25",
+      "endDate": "2024-05-26",
+      "opening": "Opening on 25 April 2024 from 6 pm",
+      "venue": "Pavillon 18, Parc Floral de Paris",
+      "address": {
+        "addressLocality": "Paris",
+        "addressRegion": "Bois de Vincennes",
+        "addressCountry": "FR"
+      },
+      "with": [],
+      "summary": "The spring exhibition of the Cercle des Artistes de Paris: paintings, sculptures, engravings and photographs, in Pavillon 18 of the Parc Floral.",
+      "image": "/assets/exhibitions/cercle-artistes-paris.jpg",
+      "imageAlt": "Poster of the Cercle des Artistes de Paris exhibition at the Parc Floral, April and May 2024",
+      "instagramUrl": "https://www.instagram.com/art_fadist/p/C58o4GYCdLq/",
+      "organizer": "cercleartistesparis"
+    },
+    {
+      "slug": "boutique-ephemere-sucy-2024",
+      "name": "La Boutique Éphémère",
+      "kind": "Group exhibition",
+      "startDate": "2024-04-08",
+      "endDate": "2024-04-15",
+      "opening": "Opening on Tuesday 9 April 2024",
+      "venue": "La Boutique Éphémère",
+      "address": {
+        "addressLocality": "Sucy-en-Brie",
+        "postalCode": "94370",
+        "addressCountry": "FR"
+      },
+      "with": [
+        "xolaplum",
+        "louis_dlx"
+      ],
+      "summary": "Back at the pop-up gallery of Sucy-en-Brie with Xolaplum and Louis DLX, with new pieces and a new collection of prints in black and white and in colour.",
+      "image": "/assets/exhibitions/boutique-ephemere-sucy.jpg",
+      "imageAlt": "Poster of La Boutique Éphémère in Sucy-en-Brie, 8 to 15 April 2024",
+      "instagramUrl": "https://www.instagram.com/art_fadist/p/C5Q3xEUCpOZ/"
+    },
+    {
+      "slug": "fadist-in-wonderland",
+      "name": "Fadist in Wonderland",
+      "kind": "Solo exhibition",
+      "startDate": "2023-12-18",
+      "endDate": "2023-12-24",
+      "opening": "Opening on 19 December 2023 at 7 pm",
+      "venue": "Galerie Azote",
+      "address": {
+        "streetAddress": "9 rue Saint-Paul",
+        "postalCode": "75004",
+        "addressLocality": "Paris",
+        "addressCountry": "FR"
+      },
+      "with": [],
+      "summary": "A week of creatures in the Marais. Photos of the opening night were taken by Sacha Yankovitch.",
+      "image": "/assets/exhibitions/fadist-in-wonderland-poster.jpg",
+      "imageAlt": "Poster of Fadist in Wonderland at Galerie Azote, Paris, 18 to 24 December 2023",
+      "instagramUrl": "https://www.instagram.com/art_fadist/p/Cz6oZpUrIwW/"
+    },
+    {
+      "slug": "art-et-jardin-2023",
+      "name": "Art & Jardin",
+      "kind": "Group exhibition",
+      "startDate": "2023-05-13",
+      "endDate": "2023-05-14",
+      "opening": null,
+      "venue": "Le 12",
+      "address": {
+        "streetAddress": "12 rue Ludovic Halévy",
+        "postalCode": "94370",
+        "addressLocality": "Sucy-en-Brie",
+        "addressCountry": "FR"
+      },
+      "with": [],
+      "summary": "A weekend of art in the garden of Le 12, shared with the other artists of the show.",
+      "image": "/assets/exhibitions/art-et-jardin.jpg",
+      "imageAlt": "The artists of Art & Jardin holding a painted banner in the garden of Le 12, Sucy-en-Brie",
+      "instagramUrl": "https://www.instagram.com/art_fadist/p/Cr8TdEurJXK/",
+      "thanks": "le_douze_sucy"
+    },
+    {
+      "slug": "le-12-sucy-2022",
+      "name": "The first exhibition of Le 12",
+      "kind": "Group exhibition",
+      "startDate": "2022-12-19",
+      "endDate": "2022-12-24",
+      "opening": null,
+      "venue": "Le 12, pop-up gallery",
+      "address": {
+        "addressLocality": "Sucy-en-Brie",
+        "postalCode": "94370",
+        "addressCountry": "FR"
+      },
+      "with": [],
+      "summary": "The very first exhibition organised by Le 12 in Sucy-en-Brie, with the artists Théotime Plumet and Hugo Besson.",
+      "image": "/assets/exhibition.jpg",
+      "imageAlt": "Art Fadist exhibition at the pop-up gallery of Sucy-en-Brie",
+      "storyUrl": "/journal/exposition-sucy-en-brie/"
+    }
+  ]
+}

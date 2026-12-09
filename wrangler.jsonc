@@ -1,15 +1,26 @@
 {
-	// Art Fadist: static gallery served by Cloudflare Workers (assets only, no server code).
+	// Art Fadist: static gallery served by Cloudflare Workers. Only /api/* runs worker/index.mjs (contact forms, sent through Resend).
 	"$schema": "../node_modules/wrangler/config-schema.json",
 	"name": "art-fadist",
 	"account_id": "4d7d77247a8cededcbae1036b241e0fd",
 	"compatibility_date": "2026-12-01",
+	"main": "worker/index.mjs",
 	"assets": {
 		"directory": "./dist",
+		"binding": "ASSETS",
+		"run_worker_first": ["/api/*"],
 		"html_handling": "auto-trailing-slash",
 		"not_found_handling": "404-page"
 	},
 	"workers_dev": true,
+	"vars": {
+		// Where the forms are delivered, and the sender shown in the mailbox.
+		// CONTACT_FROM must be an address Resend accepts: onboarding@resend.dev only delivers to the
+		// Resend account owner; switch to an @art-fadist.com address once the domain is verified in Resend.
+		"CONTACT_TO": "contact.thefadist@gmail.com",
+		"CONTACT_FROM": "Art Fadist website <onboarding@resend.dev>"
+	},
+	// Secret, never committed: npx wrangler secret put RESEND_API_KEY
 	// Uncomment once the art-fadist.com zone is active in Cloudflare (cloudflare/BASCULE.md, step 5).
 	// "routes": [
 	// 	{ "pattern": "art-fadist.com", "custom_domain": true },
