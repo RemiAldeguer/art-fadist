@@ -30,9 +30,13 @@ Cloudflare > Add a domain > `art-fadist.com` > offre **Free**. Choisir l’impor
 
 Cloudflare affiche alors deux serveurs DNS du type `xxx.ns.cloudflare.com`.
 
+**Fait le 9 décembre 2026 vers 19 h 30.** Zone ajoutée sur l’offre Free, fichier importé. L’import avait activé le proxy sur les A et CNAME (DKIM compris) : tous repassés en « DNS only ». Les 19 enregistrements répondent sur Cloudflare exactement comme chez OVH. Serveurs attribués : `kenneth.ns.cloudflare.com` et `mimi.ns.cloudflare.com`.
+
 ## 3. Changer les serveurs DNS chez OVH
 
-OVH > art-fadist.com > Serveurs DNS > Modifier : remplacer `dns108.ovh.net` et `ns108.ovh.net` par les deux serveurs Cloudflare.
+Pas avant le 10 décembre 2026 vers 18 h 30 (fin du cache DNSSEC de 24 h).
+
+OVH > art-fadist.com > Serveurs DNS > Modifier : remplacer `dns108.ovh.net` et `ns108.ovh.net` par `kenneth.ns.cloudflare.com` et `mimi.ns.cloudflare.com`.
 
 À ce stade, rien ne change pour les visiteurs ni pour les e-mails : Cloudflare sert exactement les mêmes enregistrements. Attendre que Cloudflare indique le domaine **Active** (de quelques minutes à 24 h), puis vérifier :
 
