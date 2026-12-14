@@ -68,7 +68,7 @@ Mise en service :
 - Données structurées schema.org en un graphe par page : l’artiste (`Person`, avec Instagram, Spotify et SoundCloud), le site (`WebSite`), la page (`ItemPage`, `CollectionPage`, `ProfilePage`, `ContactPage`), le fil d’Ariane, chaque œuvre (`VisualArtwork`, sans offre de vente), le portrait sur commande (`Service`) et chaque exposition (`ExhibitionEvent`).
 - Chaque fiche d’œuvre porte un paragraphe factuel généré depuis le catalogue (technique, dimensions, collection), facile à citer pour un moteur ou un assistant.
 - `llms.txt` résume le site pour les modèles de langage ; `robots.txt` accueille explicitement les robots d’IA (GPTBot, ClaudeBot, PerplexityBot, etc.) et ferme seulement `/api/`.
-- `sitemap.xml` avec dates et images ; les anciennes adresses WordPress redirigent en 301 (`dist/_redirects`) ; cache d’une semaine sur les images et en-têtes de sécurité (`dist/_headers`).
+- `sitemap.xml` avec dates et images ; les anciennes adresses WordPress qui ont un équivalent redirigent en 301 (`dist/_redirects`, adresses exactes puis familles avec `*`), les autres (flux, panier, compte, pages de pièces jointes, images `wp-content`) répondent 404 volontairement ; cache d’une semaine sur les images et en-têtes de sécurité (`dist/_headers`).
 - Performance : vignettes 640 px dans les grilles (environ 4 fois plus légères), dimensions d’image réelles, polices chargées en parallèle depuis le `<head>`.
 
 ## Expositions
