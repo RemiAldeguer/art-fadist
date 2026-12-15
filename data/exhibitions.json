@@ -121,7 +121,8 @@
           "publisher": "Ville de Sucy-en-Brie",
           "publisherUrl": "https://www.ville-sucy.fr/",
           "url": "https://www.ville-sucy.fr/sites/default/files/media/downloads/SI276-Maquette_DEF_24_juill_BD.pdf",
-          "namesArtist": false
+          "namesArtist": false,
+          "note": "The magazine of the town of Sucy-en-Brie looks back at the fourth Fête des Arts et des Jardins, the art walk that Art & Jardin was part of."
         }
       ]
     },
@@ -156,7 +157,8 @@
           "publisher": "Ville de Sucy-en-Brie",
           "publisherUrl": "https://www.ville-sucy.fr/",
           "url": "https://www.ville-sucy.fr/sites/default/files/media/downloads/si273-maquette_planches_bd.pdf",
-          "namesArtist": true
+          "namesArtist": true,
+          "note": "The magazine of the town of Sucy-en-Brie presents Rémi Aldeguer, Hugo Besson and Théotime Plumet, the three young artists chosen for the show."
         }
       ]
     }
