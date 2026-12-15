@@ -34,7 +34,7 @@ Ouvrir `http://127.0.0.1:4173/`. Ce serveur ne sert que les fichiers statiques :
 - `src/styles.css` : identité et mise en page responsive.
 - `src/site.js` : menu mobile, effets, envoi des formulaires.
 - `data/catalogue.json` : catalogue vérifié, prix, disponibilité et liens d’achat.
-- `data/exhibitions.json` : expositions, relevées dans les publications Instagram de l’artiste.
+- `data/exhibitions.json` : expositions, relevées dans les publications Instagram de l’artiste. Le champ `press` liste les articles de presse vérifiés (lus à la source le 15 décembre 2026) : `namesArtist` vaut `true` quand l’article cite Rémi Aldeguer, `false` quand il parle seulement de l’évènement. Ne citer que des articles lus, sans reprendre leur texte. Sucy Info n°273 date l’accueil du public du 20 au 23 décembre 2022 ; le site garde les dates de l’artiste (19 au 24).
 - `data/music.json` : sorties musicales de The Fadist (Spotify, plus un album sur Bandcamp) et titres plus anciens (SoundCloud).
 - `worker/index.mjs` : Worker Cloudflare, seul code serveur : reçoit `/api/contact` et envoie l’e-mail via Resend. Tout le reste est servi en statique.
 - `scripts/thumbs.sh` : vignettes 640 px des œuvres (macOS), à relancer après l’ajout d’une image.

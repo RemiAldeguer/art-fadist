@@ -330,8 +330,8 @@ h2{font-size:clamp(40px,5.4vw,82px)}
 .exhibition h2{font-size:clamp(34px,4vw,60px);line-height:1;margin:0 0 20px}
 .exhibition-when{font-weight:700;margin:0 0 6px}
 .exhibition-where{color:var(--lime);margin:0 0 20px}
-.exhibition-summary,.exhibition-people{color:var(--muted);line-height:1.75;margin:0 0 12px}
-.exhibition-people a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+.exhibition-summary,.exhibition-people,.exhibition-press{color:var(--muted);line-height:1.75;margin:0 0 12px}
+.exhibition-people a,.exhibition-press a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .exhibition-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:22px}
 .exhibition-teaser{padding:0 0 120px}
 .about-faq{padding:0 0 120px}

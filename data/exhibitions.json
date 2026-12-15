@@ -55,8 +55,9 @@
       "opening": "Opening on Tuesday 9 April 2024",
       "venue": "La Boutique Éphémère",
       "address": {
-        "addressLocality": "Sucy-en-Brie",
+        "streetAddress": "11 rue du Temple",
         "postalCode": "94370",
+        "addressLocality": "Sucy-en-Brie",
         "addressCountry": "FR"
       },
       "with": [
@@ -103,11 +104,26 @@
         "addressCountry": "FR"
       },
       "with": [],
-      "summary": "A weekend of art in the garden of Le 12, shared with the other artists of the show.",
+      "summary": "A weekend of art in the garden of Le 12, shared with the other artists of the show, during the fourth Fête des Arts et des Jardins of Sucy-en-Brie: 48 artists of the town and more than 4,000 visitors.",
       "image": "/assets/exhibitions/art-et-jardin.jpg",
       "imageAlt": "The artists of Art & Jardin holding a painted banner in the garden of Le 12, Sucy-en-Brie",
       "instagramUrl": "https://www.instagram.com/art_fadist/p/Cr8TdEurJXK/",
-      "thanks": "le_douze_sucy"
+      "thanks": "le_douze_sucy",
+      "press": [
+        {
+          "publication": "Sucy Info",
+          "about": "the magazine of the town of Sucy-en-Brie",
+          "issue": "276",
+          "issueLabel": "no. 276, May to July 2023",
+          "datePublished": "2023-07",
+          "page": "38",
+          "title": "En chemin, à la rencontre des artistes Sucyciens",
+          "publisher": "Ville de Sucy-en-Brie",
+          "publisherUrl": "https://www.ville-sucy.fr/",
+          "url": "https://www.ville-sucy.fr/sites/default/files/media/downloads/SI276-Maquette_DEF_24_juill_BD.pdf",
+          "namesArtist": false
+        }
+      ]
     },
     {
       "slug": "le-12-sucy-2022",
@@ -116,17 +132,34 @@
       "startDate": "2022-12-19",
       "endDate": "2022-12-24",
       "opening": null,
-      "venue": "Le 12, pop-up gallery",
+      "venue": "La Boutique Éphémère",
       "address": {
-        "addressLocality": "Sucy-en-Brie",
+        "streetAddress": "11 rue du Temple",
         "postalCode": "94370",
+        "addressLocality": "Sucy-en-Brie",
         "addressCountry": "FR"
       },
       "with": [],
-      "summary": "The very first exhibition organised by Le 12 in Sucy-en-Brie, with the artists Théotime Plumet and Hugo Besson.",
+      "summary": "The very first exhibition organised by Le 12 in Sucy-en-Brie, with the artists Théotime Plumet and Hugo Besson. The three were chosen after a call for young talents of the town, and the mayor came to meet them.",
       "image": "/assets/exhibition.jpg",
       "imageAlt": "Art Fadist exhibition at the pop-up gallery of Sucy-en-Brie",
-      "storyUrl": "/journal/exposition-sucy-en-brie/"
+      "storyUrl": "/journal/exposition-sucy-en-brie/",
+      "press": [
+        {
+          "publication": "Sucy Info",
+          "about": "the magazine of the town of Sucy-en-Brie",
+          "issue": "273",
+          "issueLabel": "no. 273, November and December 2022",
+          "datePublished": "2022-12",
+          "page": "10",
+          "title": "3 jeunes talents sucyciens à la Boutique Éphémère",
+          "publisher": "Ville de Sucy-en-Brie",
+          "publisherUrl": "https://www.ville-sucy.fr/",
+          "url": "https://www.ville-sucy.fr/sites/default/files/media/downloads/si273-maquette_planches_bd.pdf",
+          "namesArtist": true
+        }
+      ]
     }
-  ]
+  ],
+  "pressCheckedAt": "2026-12-15"
 }

@@ -79,6 +79,7 @@ const exhibitionsHtml=await readFile('dist/exhibitions/index.html','utf8');
 for(const e of exhibitions) {
   assert(exhibitionsHtml.includes(`id="${e.slug}"`),`Exhibition missing from the page: ${e.slug}`);
   await access(`dist${e.image}`).catch(()=>assert.fail(`Missing exhibition image ${e.image}`));
+  for(const a of e.press||[]) assert(exhibitionsHtml.includes(`href="${a.url}"`)&&/^https:\/\//.test(a.url),`Press article missing from the page: ${a.url}`);
 }
 assert.equal(jsonLd(exhibitionsHtml).flatMap(n=>n.mainEntity?.itemListElement||[]).filter(i=>i.item?.['@type']==='ExhibitionEvent').length,exhibitions.length,'Exhibition events in structured data');
 const music=JSON.parse(await readFile('data/music.json','utf8'));
