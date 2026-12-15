@@ -41,6 +41,7 @@ for(const file of files.filter(f=>f.endsWith('.html'))) {
     assert(/<meta property="og:image" content="https:\/\/art-fadist\.com\/[^"]+"/.test(html),`Missing og:image ${file}`);
     assert.equal((html.match(/<h1[\s>]/g)||[]).length,1,`Expected exactly one h1 in ${file}`);
     assert(!html.includes('—'),`Em dash in ${file}`);
+    assert(!/googletagmanager|google-analytics/.test(html),`Google Analytics must only load after consent, from site.js: ${file}`);
     assert(nodes.some(n=>n['@type']==='Person' && n.name==='Rémi Aldeguer'),`Missing artist entity ${file}`);
     if(file!=='dist/404.html') assert(/<link rel="canonical" href="https:\/\/art-fadist\.com\/[^"]*">/.test(html),`Missing canonical ${file}`);
     else assert(html.includes('<meta name="robots" content="noindex">'),'404 page must not be indexed');

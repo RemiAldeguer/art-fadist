@@ -312,3 +312,65 @@ for (const link of soundcloudLinks) {
     link.querySelector('.vault-no').textContent = '×';
   });
 }
+
+/* Audience measurement: Google Analytics is loaded only after the visitor accepts.
+   The choice is kept for six months and can be changed from the footer. */
+const gaId = document.querySelector('script[data-ga]')?.dataset.ga;
+if (gaId) {
+  const KEY = 'af-consent';
+  const SIX_MONTHS = 183 * 24 * 60 * 60 * 1000;
+  const stored = () => {
+    try {
+      const choice = JSON.parse(localStorage.getItem(KEY));
+      return choice && Date.now() - choice.at < SIX_MONTHS ? choice.analytics : null;
+    } catch { return null; }
+  };
+  const store = analytics => { try { localStorage.setItem(KEY, JSON.stringify({ analytics, at: Date.now() })); } catch { /* private mode: ask again next time */ } };
+  let loaded = false;
+  const startAnalytics = () => {
+    window[`ga-disable-${gaId}`] = false;
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.append(tag);
+  };
+  const stopAnalytics = () => {
+    window[`ga-disable-${gaId}`] = true;
+    const host = location.hostname.replace(/^www\./, '');
+    for (const cookie of document.cookie.split(';')) {
+      const name = cookie.split('=')[0].trim();
+      if (name === '_ga' || name.startsWith('_ga_')) for (const domain of ['', `; domain=.${host}`]) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    }
+  };
+
+  const banner = document.createElement('section');
+  banner.className = 'consent';
+  banner.setAttribute('aria-label', 'Audience measurement');
+  banner.hidden = true;
+  banner.innerHTML = '<p class="consent-title">Count your visit?</p><p>With your agreement, Google Analytics counts the visits to this gallery, using cookies. Nothing is loaded if you decline.</p><div class="consent-actions"><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Accept</button></div>';
+  document.body.append(banner);
+  banner.addEventListener('click', event => {
+    const answer = event.target.closest('[data-consent]')?.dataset.consent;
+    if (!answer) return;
+    store(answer === 'yes');
+    if (answer === 'yes') startAnalytics(); else stopAnalytics();
+    banner.hidden = true;
+  });
+
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'consent-settings';
+  settings.textContent = 'Cookie settings';
+  settings.addEventListener('click', () => { banner.hidden = false; banner.querySelector('button').focus(); });
+  document.querySelector('.footer-bottom')?.append(settings);
+
+  const choice = stored();
+  if (choice === true) startAnalytics();
+  else if (choice === null && !navigator.globalPrivacyControl) banner.hidden = false;
+}

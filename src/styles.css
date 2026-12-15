@@ -544,3 +544,14 @@ h2{font-size:clamp(40px,5.4vw,82px)}
   .release-copy h2{letter-spacing:.14em}
   .music-banner img{aspect-ratio:16/9}
 }
+
+/* Consent banner for audience measurement (shown only when Google Analytics is configured) */
+.consent{position:fixed;left:16px;bottom:16px;z-index:90;width:min(380px,calc(100vw - 32px));padding:22px 24px;background:var(--space-2);color:var(--cream);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--pink);font-size:15px;line-height:1.55}
+.consent[hidden]{display:none}
+.consent p{margin:0 0 14px;color:var(--muted)}
+.consent .consent-title{font-family:var(--display);font-weight:800;font-size:19px;color:var(--cream);margin-bottom:8px}
+.consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.consent-actions button{min-height:46px;padding:10px 16px;border-radius:999px;border:var(--stroke) solid var(--ink);background:var(--cream);color:var(--ink);font-family:var(--display);font-weight:800;font-size:14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .2s var(--pop),background .2s}
+.consent-actions button:hover{background:var(--lime);transform:translate(-2px,-2px)}
+.consent-settings{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.consent-settings:hover{color:var(--lime)}

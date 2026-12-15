@@ -5,6 +5,12 @@ import { dirname, basename } from 'node:path';
 const catalogue = JSON.parse(await readFile('data/catalogue.json', 'utf8'));
 const products = catalogue.products;
 const homeSource = await readFile('src/home.html', 'utf8');
+// Audience measurement (data/analytics.json). Both ids are public values printed in the pages, not secrets; each stays off while empty.
+// GA_ID in the environment overrides the Google id, to try the consent banner locally.
+const analytics = JSON.parse(await readFile('data/analytics.json', 'utf8'));
+const GA_ID = process.env.GA_ID ?? analytics.googleAnalyticsId;
+const CF_BEACON = analytics.cloudflareBeaconToken;
+for (const [name, value, shape] of [['googleAnalyticsId', GA_ID, /^G-[A-Z0-9]{6,}$/], ['cloudflareBeaconToken', CF_BEACON, /^[a-f0-9]{32}$/]]) if (value && !shape.test(value)) throw new Error(`data/analytics.json: unexpected ${name}`);
 const { exhibitions } = JSON.parse(await readFile('data/exhibitions.json', 'utf8'));
 const music = JSON.parse(await readFile('data/music.json', 'utf8'));
 // These directories contain only generated pages; keep all original assets.
@@ -102,7 +108,7 @@ function layout(title, description, main, path = '/', opts = {}) {
     `<link rel="me" href="${INSTAGRAM}">`,
     `<script type="application/ld+json">${ld(graph)}</script>`
   ].join('');
-  return `<!doctype html>\n<html lang="${opts.lang || 'en'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090d"><title>${escape(fullTitle)}</title>${head}<link rel="icon" href="/assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="/styles.css">${opts.extra || ''}</head><body data-page="${pageKind}"><a class="skip-link" href="#main">Skip to content</a><canvas class="psy-canvas" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="cursor-aura" aria-hidden="true"></div><svg class="fx" aria-hidden="true" focusable="false"><filter id="boil" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="2" seed="1" result="n"><animate attributeName="seed" values="1;5;9;13;17;21" dur="0.9s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>${pageHeader}<main id="main">${main}</main>${footer}<script src="/site.js" defer></script></body></html>\n`;
+  return `<!doctype html>\n<html lang="${opts.lang || 'en'}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090d"><title>${escape(fullTitle)}</title>${head}<link rel="icon" href="/assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="/styles.css">${opts.extra || ''}</head><body data-page="${pageKind}"><a class="skip-link" href="#main">Skip to content</a><canvas class="psy-canvas" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div class="cursor-aura" aria-hidden="true"></div><svg class="fx" aria-hidden="true" focusable="false"><filter id="boil" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="2" seed="1" result="n"><animate attributeName="seed" values="1;5;9;13;17;21" dur="0.9s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>${pageHeader}<main id="main">${main}</main>${footer}<script src="/site.js" defer${GA_ID ? ` data-ga="${GA_ID}"` : ''}></script>${CF_BEACON ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${CF_BEACON}"}'></script>` : ''}</body></html>\n`;
 }
 function card(p, i = products.indexOf(p)) {
   const number = String(products.indexOf(p) + 1).padStart(2, '0');
